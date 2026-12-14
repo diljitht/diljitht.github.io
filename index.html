@@ -331,7 +331,7 @@
   const noise = (size) => (Math.random() - 0.5) * size;
 
   function reset() {
-    const count = Math.max(14, Math.floor((width - 110) / (BOND * 1.3)));
+    const count = Math.max(12, Math.floor((width - 110) / (BOND * 1.65)));
     const length = +side.value;
     const start = (width - (count - 1) * BOND) / 2;
     beads = Array.from({ length: count }, (_, i) => ({
@@ -377,6 +377,33 @@
     return out;
   }
 
+  // Broken pieces drift apart until there is clear substrate between them.
+  function separate() {
+    const pieces = fragments().map(([first, last]) => beads.slice(first, last + 1));
+    const edges = pieces.map((piece) => [Math.min(...piece.map((b) => b.x)), Math.max(...piece.map((b) => b.x))]);
+    const left = 45, right = width - 45;
+    const spare = right - left - edges.reduce((sum, [a, b]) => sum + b - a, 0);
+    const gap = Math.max(0, Math.min(26, spare / Math.max(1, pieces.length - 1)));
+
+    // where each piece should be: push rightwards past its neighbour, then back inside the edge
+    const goal = [];
+    let free = left;
+    edges.forEach(([a, b], i) => { goal[i] = Math.max(a, free); free = goal[i] + b - a + gap; });
+    free = right;
+    for (let i = edges.length - 1; i >= 0; i--) {
+      goal[i] = Math.min(goal[i], free - (edges[i][1] - edges[i][0]));
+      free = goal[i] - gap;
+    }
+
+    pieces.forEach((piece, i) => {
+      const shift = (goal[i] - edges[i][0]) * 0.25;
+      for (const b of piece) {
+        b.x += shift;
+        for (const m of b.chains.flat()) m.x += shift;
+      }
+    });
+  }
+
   function step() {
     const s = +stick.value;
     const tension = tensions();
@@ -415,7 +442,6 @@
       b.x += b.vx;
       b.y += b.vy - b.y * (0.008 + 0.05 * held);
       b.z = Math.max(6, b.z + b.vz + (Math.max(9, LIFT - age * 0.16) * (1 - held) + 9 * held - b.z) * 0.03);
-      b.x = Math.min(width - 55, Math.max(55, b.x));
     }
 
     // bonds are springs that stretch with tension; neighbours keep the chain smooth
@@ -436,10 +462,10 @@
 
     // random scission: the chance rises steeply with tension
     for (let i = 0; i < broken.length; i++) {
-      if (broken[i] || Math.random() >= 0.0007 * Math.exp(9 * (tension[i] - 1))) continue;
+      if (broken[i] || Math.random() >= 0.0011 * Math.exp(9 * (tension[i] - 1))) continue;
       broken[i] = true;
-      beads.forEach((b, j) => { b.x += (j <= i ? -1 : 1) * 8; });   // recoil
     }
+    separate();
     return tension;
   }
 
