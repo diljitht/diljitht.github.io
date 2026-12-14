@@ -80,6 +80,9 @@
   @media (max-width: 600px) {
     figure svg text { font-size: 26px; }
   }
+  #curve { height: 15rem; border: 0; }
+  .key { font: 0.85rem var(--mono); display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.5rem; }
+  output { min-width: 5ch; }
   #brush canvas { height: 21rem; }
   #brush-status { font: 0.9rem var(--mono); min-height: 3em; margin: 0.75rem 0; }
   footer { margin-top: 4.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-style: italic; }
@@ -105,15 +108,6 @@
     <a href="https://orcid.org/0000-0001-5963-4049">ORCID</a>
   </nav>
 
-  <figure>
-    <canvas id="search" role="img" aria-label="A protein slides and jumps along a DNA strand until it finds its target site."></canvas>
-    <div class="controls">
-      <label>Time spent sliding <input id="slide" type="range" min="5" max="300" value="60"></label>
-      <button id="again" type="button">Search again</button>
-    </div>
-    <p id="status" aria-live="polite"></p>
-    <figcaption>How does a protein find one address on a long DNA molecule? It slides along the strand, lets go, and tries somewhere else. Change how long it holds on and see what happens. This is a toy model, not research data.</figcaption>
-  </figure>
 </header>
 
 <main class="wrap">
@@ -130,6 +124,18 @@
       <svg viewBox="0 0 640 240" role="img" aria-label="A protein slides along DNA, hops a short distance, or leaves and diffuses in three dimensions before rejoining elsewhere."><polyline points="20,188.9 24,188.9 28,188.2 32,186.8 36,184.9 40,182.5 44,180.0 48,177.5 52,175.1 56,173.2 60,171.8 64,171.1 68,171.1 72,171.8 76,173.2 80,175.2 84,177.5 88,180.0 92,182.6 96,184.9 100,186.8 104,188.2 108,188.9 112,188.9 116,188.2 120,186.8 124,184.8 128,182.5 132,180.0 136,177.4 140,175.1 144,173.2 148,171.8 152,171.1 156,171.1 160,171.8 164,173.2 168,175.2 172,177.5 176,180.0 180,182.6 184,184.9 188,186.8 192,188.2 196,188.9 200,188.9 204,188.2 208,186.8 212,184.8 216,182.5 220,179.9 224,177.4 228,175.1 232,173.2 236,171.8 240,171.1 244,171.1 248,171.8 252,173.2 256,175.2 260,177.5 264,180.1 268,182.6 272,184.9 276,186.8 280,188.2 284,188.9 288,188.9 292,188.2 296,186.8 300,184.8 304,182.5 308,179.9 312,177.4 316,175.1 320,173.1 324,171.8 328,171.1 332,171.1 336,171.8 340,173.3 344,175.2 348,177.6 352,180.1 356,182.6 360,184.9 364,186.9 368,188.2 372,188.9 376,188.9 380,188.1 384,186.7 388,184.8 392,182.4 396,179.9 400,177.4 404,175.0 408,173.1 412,171.8 416,171.1 420,171.1 424,171.9 428,173.3 432,175.2 436,177.6 440,180.1 444,182.6 448,185.0 452,186.9 456,188.2 460,188.9 464,188.9 468,188.1 472,186.7 476,184.8 480,182.4 484,179.9 488,177.3 492,175.0 496,173.1 500,171.8 504,171.1 508,171.1 512,171.9 516,173.3 520,175.2 524,177.6 528,180.1 532,182.7 536,185.0 540,186.9 544,188.2 548,188.9 552,188.9 556,188.1 560,186.7 564,184.7 568,182.4 572,179.9 576,177.3 580,175.0 584,173.1 588,171.8 592,171.1 596,171.1 600,171.9 604,173.3 608,175.3 612,177.6 616,180.2 620,182.7" fill="none" stroke="#bd93f9" stroke-width="2.5"/><polyline points="20,171.1 24,171.1 28,171.8 32,173.2 36,175.1 40,177.5 44,180.0 48,182.5 52,184.9 56,186.8 60,188.2 64,188.9 68,188.9 72,188.2 76,186.8 80,184.8 84,182.5 88,180.0 92,177.4 96,175.1 100,173.2 104,171.8 108,171.1 112,171.1 116,171.8 120,173.2 124,175.2 128,177.5 132,180.0 136,182.6 140,184.9 144,186.8 148,188.2 152,188.9 156,188.9 160,188.2 164,186.8 168,184.8 172,182.5 176,180.0 180,177.4 184,175.1 188,173.2 192,171.8 196,171.1 200,171.1 204,171.8 208,173.2 212,175.2 216,177.5 220,180.1 224,182.6 228,184.9 232,186.8 236,188.2 240,188.9 244,188.9 248,188.2 252,186.8 256,184.8 260,182.5 264,179.9 268,177.4 272,175.1 276,173.2 280,171.8 284,171.1 288,171.1 292,171.8 296,173.2 300,175.2 304,177.5 308,180.1 312,182.6 316,184.9 320,186.9 324,188.2 328,188.9 332,188.9 336,188.2 340,186.7 344,184.8 348,182.4 352,179.9 356,177.4 360,175.1 364,173.1 368,171.8 372,171.1 376,171.1 380,171.9 384,173.3 388,175.2 392,177.6 396,180.1 400,182.6 404,185.0 408,186.9 412,188.2 416,188.9 420,188.9 424,188.1 428,186.7 432,184.8 436,182.4 440,179.9 444,177.4 448,175.0 452,173.1 456,171.8 460,171.1 464,171.1 468,171.9 472,173.3 476,175.2 480,177.6 484,180.1 488,182.7 492,185.0 496,186.9 500,188.2 504,188.9 508,188.9 512,188.1 516,186.7 520,184.8 524,182.4 528,179.9 532,177.3 536,175.0 540,173.1 544,171.8 548,171.1 552,171.1 556,171.9 560,173.3 564,175.3 568,177.6 572,180.1 576,182.7 580,185.0 584,186.9 588,188.2 592,188.9 596,188.9 600,188.1 604,186.7 608,184.7 612,182.4 616,179.8 620,177.3" fill="none" stroke="#ff79c6" stroke-width="2.5"/><circle cx="70" cy="156" r="13" fill="#f8f8f2"/><path d="M90 156H160" fill="none" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 -6L-12 6Z" fill="#f8f8f2" transform="translate(172 156) rotate(0)"/><text x="120" y="224" fill="#f8f8f2" font-size="19" text-anchor="middle">slide (1D)</text><circle cx="235" cy="156" r="13" fill="#8be9fd"/><path d="M248 148Q285 100 322 148" fill="none" stroke="#8be9fd" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M0 0L-12 -6L-12 6Z" fill="#8be9fd" transform="translate(326 156) rotate(55)"/><text x="285" y="224" fill="#8be9fd" font-size="19" text-anchor="middle">hop</text><circle cx="385" cy="156" r="13" fill="#ffb86c"/><path d="M395 143C390 80 440 110 450 60S520 30 500 85S570 100 575 145" fill="none" stroke="#ffb86c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M0 0L-12 -6L-12 6Z" fill="#ffb86c" transform="translate(577 156) rotate(85)"/><text x="480" y="224" fill="#ffb86c" font-size="19" text-anchor="middle">diffuse (3D)</text><rect x="596" y="158" width="10" height="44" fill="#50fa7b"/><text x="630" y="126" fill="#50fa7b" font-size="19" text-anchor="end">target</text></svg>
       <figcaption>Facilitated diffusion: mixing these moves can find a target faster than 3D diffusion alone.</figcaption>
     </figure>
+  <figure id="target">
+    <canvas id="search" role="img" aria-label="A protein slides, hops and diffuses until it finds the target site on a DNA strand."></canvas>
+    <div class="controls">
+      <label>DNA–protein attraction <input id="attract" type="range" min="1" max="8" step="0.5" value="3"> <output id="attract-value" for="attract"></output></label>
+      <button id="again" type="button">Search again</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <p class="key"><span style="color:#bd93f9">■ sliding (1D)</span> <span style="color:#8be9fd">■ hopping</span> <span style="color:#ffb86c">■ diffusing (3D)</span></p>
+    <canvas id="curve" role="img" aria-label="Bar chart of mean search time against attraction strength, split into sliding, hopping and 3D diffusion. Search is fastest at an intermediate attraction."></canvas>
+    <figcaption>A protein finds its target by combining 3D diffusion with sliding and hopping along DNA. With weak attraction it rarely stays on the strand; with strong attraction it gets stuck, crawling slowly over the same stretch. In between lies a fastest search. The bars show the average time this toy model needs at each strength, coloured by where the time goes. Units are arbitrary and not calibrated to my simulations. Background: <a href="https://doi.org/10.1039/D4CP01580K">Thonnekottu and Chatterjee (2024)</a>, <a href="https://doi.org/10.1529/biophysj.104.050765">Slutsky and Mirny (2004)</a> and <a href="https://arxiv.org/abs/1212.1601">Brackley et al. (2012)</a>.</figcaption>
+  </figure>
+
     <h3>Publications</h3>
     <p>I publish as Diljith Thonnekottu.</p>
     <article class="paper">
@@ -214,41 +220,79 @@
   My computer is both broken and not broken until I reboot and observe it.
 </footer>
 
-<script>
+<script id="search-script">
 (() => {
   const canvas = document.getElementById('search');
+  const chart = document.getElementById('curve');
   const ctx = canvas.getContext('2d');
-  const slider = document.getElementById('slide');
+  const plot = chart.getContext('2d');
+  const slider = document.getElementById('attract');
+  const shown = document.getElementById('attract-value');
   const status = document.getElementById('status');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const STEP = 0.006;   // slide length per frame, as a fraction of the strand
-  const HOP = 24;       // frames spent off the DNA during a jump
-  let width, height, target, pos, hop, slides, jumps, found, frame = 0;
+  const REACH = 0.012;      // how close counts as finding the target
+  const HOP = 6;            // steps spent in one hop
+  const COLOURS = ['#bd93f9', '#8be9fd', '#ffb86c'];
+  let width, height, target, pos, move, time, found, frame = 0, table = [];
+
+  // How the attraction e (in units of kT) changes the motion. Illustrative values.
+  const rates = (e) => ({
+    step: 0.006 * Math.exp(-0.22 * (e - 4)),              // sliding gets slower
+    off: Math.min(1, 1 / (32 * Math.exp(0.8 * (e - 4)))), // letting go gets rarer
+    hop: 0.15 + 0.6 / (1 + Math.exp(-(e - 3))),           // more likely to come straight back
+    far: Math.round(30 * (1 + 1.5 * Math.exp(-(e - 1)))), // weak attraction: harder to land
+  });
+
+  const bounce = (x) => (x < 0 ? -x : x > 1 ? 2 - x : x);
+
+  // One step on the DNA. Returns the jump that starts if the protein lets go.
+  function slide(x, k, random) {
+    const next = bounce(x + (random() < 0.5 ? -k.step : k.step));
+    if (random() >= k.off) return { x: next, jump: null };
+    const near = random() < k.hop;
+    const to = near ? bounce(next + (random() - 0.5) * 0.08) : random();
+    return { x: next, jump: { from: next, to, phase: near ? 1 : 2, frames: near ? HOP : k.far, t: 0 } };
+  }
+
+  // Average time in each phase, from many searches of the same model.
+  function survey() {
+    let seed = 7;
+    const random = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+    for (let e = 1; e <= 8; e += 0.5) {
+      const k = rates(e);
+      const sum = [0, 0, 0];
+      for (let n = 0; n < 500; n++) {
+        const goal = 0.1 + random() * 0.8;
+        let x = random();
+        for (let i = 0; i < 100000; i++) {
+          const next = slide(x, k, random);
+          x = next.x;
+          sum[0]++;
+          if (Math.abs(x - goal) < REACH) break;
+          if (next.jump) {
+            x = next.jump.to;
+            sum[next.jump.phase] += next.jump.frames;
+            if (Math.abs(x - goal) < REACH) break;
+          }
+        }
+      }
+      table.push({ e, parts: sum.map((v) => v / 500) });
+    }
+  }
 
   const strandY = (x, phase = 0) => height * 0.62 + Math.sin((x * width) / 18 + phase) * 16;
   const toX = (u) => 12 + u * (width - 24);
 
-  function resize() {
+  function fit(el, context) {
     const ratio = devicePixelRatio || 1;
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    draw();
-  }
-
-  function dot(x, y, radius, colour) {
-    ctx.fillStyle = colour;
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fill();
+    el.width = el.clientWidth * ratio;
+    el.height = el.clientHeight * ratio;
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
 
   function draw() {
     ctx.clearRect(0, 0, width, height);
     ctx.lineWidth = 2;
-
     ctx.strokeStyle = '#6272a4';
     ctx.beginPath();
     for (let px = 12; px <= width - 12; px += 9) {
@@ -257,44 +301,89 @@
       ctx.lineTo(px, strandY(x, Math.PI));
     }
     ctx.stroke();
-
     for (const [phase, colour] of [[0, '#bd93f9'], [Math.PI, '#ff79c6']]) {
       ctx.strokeStyle = colour;
       ctx.beginPath();
       for (let px = 12; px <= width - 12; px += 3) ctx.lineTo(px, strandY(px / width, phase));
       ctx.stroke();
     }
-
-    const tx = toX(target);
     ctx.fillStyle = '#50fa7b';
-    ctx.fillRect(tx - 4, height * 0.62 - 26, 8, 52);
+    ctx.fillRect(toX(target) - 4, height * 0.62 - 26, 8, 52);
 
     let x = toX(pos);
     let y = height * 0.62 - 22;
-    if (hop) {
-      const t = hop.t / HOP;
-      x = toX(hop.from + (hop.to - hop.from) * t);
-      y -= Math.sin(Math.PI * t) * height * 0.38;
+    if (move) {
+      const t = move.t / move.frames;
+      x = toX(move.from + (move.to - move.from) * t);
+      y -= Math.sin(Math.PI * t) * height * (move.phase === 1 ? 0.14 : 0.42);
     }
-    dot(x, y, 10, found ? '#50fa7b' : '#f8f8f2');
+    ctx.fillStyle = found ? '#50fa7b' : move ? COLOURS[move.phase] : '#f8f8f2';
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawChart() {
+    const w = chart.clientWidth, h = chart.clientHeight;
+    const left = 8, bottom = h - 36, top = 30;
+    const column = (w - 2 * left) / table.length;
+    const totals = table.map((row) => row.parts.reduce((sum, v) => sum + v, 0));
+    const best = totals.indexOf(Math.min(...totals));
+    const limit = 4000;   // taller bars are cut off so the minimum stays visible
+    plot.clearRect(0, 0, w, h);
+    plot.font = '13px "Fira Code", monospace';
+    plot.textAlign = 'center';
+    table.forEach((row, i) => {
+      const x = left + i * column + 2;
+      const tall = (Math.min(totals[i], limit) / limit) * (bottom - top);
+      plot.globalAlpha = row.e === +slider.value ? 1 : 0.5;
+      let y = bottom;
+      row.parts.forEach((part, j) => {
+        const size = (part / totals[i]) * tall;
+        plot.fillStyle = COLOURS[j];
+        plot.fillRect(x, y - size, column - 4, size);
+        y -= size;
+      });
+      plot.globalAlpha = 1;
+      plot.fillStyle = '#f8f8f2';
+      if (Number.isInteger(row.e)) plot.fillText(row.e, x + column / 2 - 2, bottom + 16);
+      if (row.e === +slider.value) plot.fillRect(x, bottom + 2, column - 4, 3);
+      if (totals[i] > limit) plot.fillText('↑', x + column / 2 - 2, top - 3);
+      if (i === best) {
+        plot.fillStyle = '#50fa7b';
+        plot.fillText('fastest', x + column / 2 - 2, y - 7);
+      }
+    });
+    plot.fillStyle = '#f8f8f2';
+    plot.fillText('attraction strength (kT)', w / 2, h - 3);
+    plot.textAlign = 'left';
+    plot.fillText('mean search time', left, 13);
+  }
+
+  function report() {
+    const total = time[0] + time[1] + time[2];
+    const [one, hops, three] = time.map((v) => Math.round((100 * v) / (total || 1)));
+    status.textContent = `${found ? 'Target found after' : 'Searching:'} ${total} steps. Sliding ${one}%, hopping ${hops}%, 3D ${three}%.`;
   }
 
   function tick() {
-    if (hop) {
-      if (++hop.t >= HOP) { pos = hop.to; hop = null; }
-    } else {
-      pos += Math.random() < 0.5 ? -STEP : STEP;
-      pos = Math.min(1, Math.max(0, pos));
-      slides++;
-      if (Math.abs(pos - target) < 0.012) found = true;
-      else if (Math.random() < 1 / slider.value) {
-        hop = { from: pos, to: Math.random(), t: 0 };
-        jumps++;
+    const k = rates(+slider.value);
+    if (move) {
+      time[move.phase]++;
+      if (++move.t >= move.frames) {
+        pos = move.to;
+        move = null;
+        found = Math.abs(pos - target) < REACH;
       }
+    } else {
+      const next = slide(pos, k, Math.random);
+      pos = next.x;
+      move = next.jump;
+      time[0]++;
+      if (Math.abs(pos - target) < REACH) { found = true; move = null; }
     }
     draw();
-    const count = `${slides} sliding steps and ${jumps} ${jumps === 1 ? 'jump' : 'jumps'}`;
-    status.textContent = found ? `Target found after ${count}.` : `Searching: ${count}.`;
+    report();
     if (!found) frame = requestAnimationFrame(tick);
   }
 
@@ -302,17 +391,39 @@
     cancelAnimationFrame(frame);
     target = 0.1 + Math.random() * 0.8;
     pos = Math.random();
-    hop = null;
-    slides = jumps = 0;
+    move = null;
+    time = [0, 0, 0];
     found = false;
     status.textContent = '';
+    shown.textContent = `${(+slider.value).toFixed(1)} kT`;
   }
 
-  document.getElementById('again').addEventListener('click', () => { reset(); tick(); });
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    fit(canvas, ctx);
+    fit(chart, plot);
+    draw();
+    drawChart();
+  }
+
+  function restart() { reset(); drawChart(); tick(); }
+
+  document.getElementById('again').addEventListener('click', restart);
+  slider.addEventListener('input', restart);
   addEventListener('resize', resize);
+  survey();
   reset();
   resize();
-  if (!still.matches) tick();
+  if (!still.matches) {
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      restart();
+    }, { threshold: 0.6 });
+    seen.observe(canvas);
+  }
+  document.fonts.ready.then(drawChart);
 })();
 </script>
 <script id="brush-script">
