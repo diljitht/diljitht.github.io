@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="6 36 400 400">
-<circle cx="206" cy="236" r="200" fill="#282a36"/>
-<g fill="none" stroke="#bd93f9" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="206" cy="236" r="200" fill="#f8f8f2"/>
+<g fill="none" stroke="#282a36" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
 <!-- hair -->
 <path d="M102 226C76 196 66 130 100 94C128 56 178 46 224 52C280 56 328 92 334 142C340 180 322 214 308 232C310 190 298 162 280 144C240 122 204 134 170 130C142 128 126 138 118 158C106 176 102 198 102 226Z"/>
 <!-- glasses and eyes -->
