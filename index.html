@@ -80,6 +80,8 @@
   @media (max-width: 600px) {
     figure svg text { font-size: 26px; }
   }
+  #brush canvas { height: 20rem; }
+  #brush-status { font: 0.9rem var(--mono); min-height: 3em; margin: 0.75rem 0; }
   footer { margin-top: 4.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-style: italic; }
 </style>
 </head>
@@ -148,6 +150,16 @@
     <figure>
       <svg viewBox="0 0 640 415" role="img" aria-label="Side chains of a bottlebrush polymer spread across a surface, stretching the backbone until one of its bonds breaks."><text x="20" y="28" fill="#f8f8f2" font-size="19" text-anchor="start">Side view</text><rect x="20" y="138" width="600" height="14" fill="#6272a4"/><text x="600" y="176" fill="#f8f8f2" font-size="19" text-anchor="end">surface</text><path d="M320 82L302 108L282 130L258 131L234 132L210 132L186 133L162 132L138 133L114 129" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="320" cy="82" r="4" fill="#ff79c6"/><circle cx="302" cy="108" r="4" fill="#ff79c6"/><circle cx="282" cy="130" r="4" fill="#ff79c6"/><circle cx="258" cy="131" r="4" fill="#ff79c6"/><circle cx="234" cy="132" r="4" fill="#ff79c6"/><circle cx="210" cy="132" r="4" fill="#ff79c6"/><circle cx="186" cy="133" r="4" fill="#ff79c6"/><circle cx="162" cy="132" r="4" fill="#ff79c6"/><circle cx="138" cy="133" r="4" fill="#ff79c6"/><circle cx="114" cy="129" r="4" fill="#ff79c6"/><path d="M320 82L302 108L282 121L258 122L234 124L210 123L186 124" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="320" cy="82" r="4" fill="#ff79c6"/><circle cx="302" cy="108" r="4" fill="#ff79c6"/><circle cx="282" cy="121" r="4" fill="#ff79c6"/><circle cx="258" cy="122" r="4" fill="#ff79c6"/><circle cx="234" cy="124" r="4" fill="#ff79c6"/><circle cx="210" cy="123" r="4" fill="#ff79c6"/><circle cx="186" cy="124" r="4" fill="#ff79c6"/><path d="M320 82L338 108L358 130L382 129L406 131L430 130L454 131L478 131L502 129L526 130" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="320" cy="82" r="4" fill="#ff79c6"/><circle cx="338" cy="108" r="4" fill="#ff79c6"/><circle cx="358" cy="130" r="4" fill="#ff79c6"/><circle cx="382" cy="129" r="4" fill="#ff79c6"/><circle cx="406" cy="131" r="4" fill="#ff79c6"/><circle cx="430" cy="130" r="4" fill="#ff79c6"/><circle cx="454" cy="131" r="4" fill="#ff79c6"/><circle cx="478" cy="131" r="4" fill="#ff79c6"/><circle cx="502" cy="129" r="4" fill="#ff79c6"/><circle cx="526" cy="130" r="4" fill="#ff79c6"/><path d="M320 82L338 108L358 121L382 121L406 124L430 123L454 121" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="320" cy="82" r="4" fill="#ff79c6"/><circle cx="338" cy="108" r="4" fill="#ff79c6"/><circle cx="358" cy="121" r="4" fill="#ff79c6"/><circle cx="382" cy="121" r="4" fill="#ff79c6"/><circle cx="406" cy="124" r="4" fill="#ff79c6"/><circle cx="430" cy="123" r="4" fill="#ff79c6"/><circle cx="454" cy="121" r="4" fill="#ff79c6"/><circle cx="320" cy="82" r="11" fill="#bd93f9"/><text x="320" y="56" fill="#bd93f9" font-size="19" text-anchor="middle">backbone</text><path d="M195 105H132" stroke="#50fa7b" stroke-width="3"/><path d="M120 105l12 -7v14Z" fill="#50fa7b"/><path d="M445 105H508" stroke="#50fa7b" stroke-width="3"/><path d="M520 105l-12 -7v14Z" fill="#50fa7b"/><text x="20" y="218" fill="#f8f8f2" font-size="19" text-anchor="start">Top view</text><path d="M70 310L74 295L65 280L72 265L65 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="70" cy="310" r="3.5" fill="#ff79c6"/><circle cx="74" cy="295" r="3.5" fill="#ff79c6"/><circle cx="65" cy="280" r="3.5" fill="#ff79c6"/><circle cx="72" cy="265" r="3.5" fill="#ff79c6"/><circle cx="65" cy="250" r="3.5" fill="#ff79c6"/><path d="M70 310L63 325L75 340L66 355L66 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="70" cy="310" r="3.5" fill="#ff79c6"/><circle cx="63" cy="325" r="3.5" fill="#ff79c6"/><circle cx="75" cy="340" r="3.5" fill="#ff79c6"/><circle cx="66" cy="355" r="3.5" fill="#ff79c6"/><circle cx="66" cy="370" r="3.5" fill="#ff79c6"/><path d="M104 310L111 295L109 280L101 265L110 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="104" cy="310" r="3.5" fill="#ff79c6"/><circle cx="111" cy="295" r="3.5" fill="#ff79c6"/><circle cx="109" cy="280" r="3.5" fill="#ff79c6"/><circle cx="101" cy="265" r="3.5" fill="#ff79c6"/><circle cx="110" cy="250" r="3.5" fill="#ff79c6"/><path d="M104 310L105 325L106 340L100 355L110 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="104" cy="310" r="3.5" fill="#ff79c6"/><circle cx="105" cy="325" r="3.5" fill="#ff79c6"/><circle cx="106" cy="340" r="3.5" fill="#ff79c6"/><circle cx="100" cy="355" r="3.5" fill="#ff79c6"/><circle cx="110" cy="370" r="3.5" fill="#ff79c6"/><path d="M138 310L141 295L145 280L144 265L135 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="138" cy="310" r="3.5" fill="#ff79c6"/><circle cx="141" cy="295" r="3.5" fill="#ff79c6"/><circle cx="145" cy="280" r="3.5" fill="#ff79c6"/><circle cx="144" cy="265" r="3.5" fill="#ff79c6"/><circle cx="135" cy="250" r="3.5" fill="#ff79c6"/><path d="M138 310L136 325L133 340L133 355L132 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="138" cy="310" r="3.5" fill="#ff79c6"/><circle cx="136" cy="325" r="3.5" fill="#ff79c6"/><circle cx="133" cy="340" r="3.5" fill="#ff79c6"/><circle cx="133" cy="355" r="3.5" fill="#ff79c6"/><circle cx="132" cy="370" r="3.5" fill="#ff79c6"/><path d="M172 310L169 295L173 280L165 265L174 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="172" cy="310" r="3.5" fill="#ff79c6"/><circle cx="169" cy="295" r="3.5" fill="#ff79c6"/><circle cx="173" cy="280" r="3.5" fill="#ff79c6"/><circle cx="165" cy="265" r="3.5" fill="#ff79c6"/><circle cx="174" cy="250" r="3.5" fill="#ff79c6"/><path d="M172 310L170 325L169 340L176 355L172 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="172" cy="310" r="3.5" fill="#ff79c6"/><circle cx="170" cy="325" r="3.5" fill="#ff79c6"/><circle cx="169" cy="340" r="3.5" fill="#ff79c6"/><circle cx="176" cy="355" r="3.5" fill="#ff79c6"/><circle cx="172" cy="370" r="3.5" fill="#ff79c6"/><path d="M206 310L203 295L206 280L209 265L200 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="206" cy="310" r="3.5" fill="#ff79c6"/><circle cx="203" cy="295" r="3.5" fill="#ff79c6"/><circle cx="206" cy="280" r="3.5" fill="#ff79c6"/><circle cx="209" cy="265" r="3.5" fill="#ff79c6"/><circle cx="200" cy="250" r="3.5" fill="#ff79c6"/><path d="M206 310L213 325L199 340L209 355L211 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="206" cy="310" r="3.5" fill="#ff79c6"/><circle cx="213" cy="325" r="3.5" fill="#ff79c6"/><circle cx="199" cy="340" r="3.5" fill="#ff79c6"/><circle cx="209" cy="355" r="3.5" fill="#ff79c6"/><circle cx="211" cy="370" r="3.5" fill="#ff79c6"/><path d="M240 310L233 295L244 280L238 265L241 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="240" cy="310" r="3.5" fill="#ff79c6"/><circle cx="233" cy="295" r="3.5" fill="#ff79c6"/><circle cx="244" cy="280" r="3.5" fill="#ff79c6"/><circle cx="238" cy="265" r="3.5" fill="#ff79c6"/><circle cx="241" cy="250" r="3.5" fill="#ff79c6"/><path d="M240 310L233 325L234 340L236 355L246 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="240" cy="310" r="3.5" fill="#ff79c6"/><circle cx="233" cy="325" r="3.5" fill="#ff79c6"/><circle cx="234" cy="340" r="3.5" fill="#ff79c6"/><circle cx="236" cy="355" r="3.5" fill="#ff79c6"/><circle cx="246" cy="370" r="3.5" fill="#ff79c6"/><path d="M274 310L270 295L278 280L280 265L280 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="274" cy="310" r="3.5" fill="#ff79c6"/><circle cx="270" cy="295" r="3.5" fill="#ff79c6"/><circle cx="278" cy="280" r="3.5" fill="#ff79c6"/><circle cx="280" cy="265" r="3.5" fill="#ff79c6"/><circle cx="280" cy="250" r="3.5" fill="#ff79c6"/><path d="M274 310L272 325L272 340L274 355L278 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="274" cy="310" r="3.5" fill="#ff79c6"/><circle cx="272" cy="325" r="3.5" fill="#ff79c6"/><circle cx="272" cy="340" r="3.5" fill="#ff79c6"/><circle cx="274" cy="355" r="3.5" fill="#ff79c6"/><circle cx="278" cy="370" r="3.5" fill="#ff79c6"/><path d="M366 310L361 295L369 280L370 265L371 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="366" cy="310" r="3.5" fill="#ff79c6"/><circle cx="361" cy="295" r="3.5" fill="#ff79c6"/><circle cx="369" cy="280" r="3.5" fill="#ff79c6"/><circle cx="370" cy="265" r="3.5" fill="#ff79c6"/><circle cx="371" cy="250" r="3.5" fill="#ff79c6"/><path d="M366 310L360 325L372 340L360 355L364 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="366" cy="310" r="3.5" fill="#ff79c6"/><circle cx="360" cy="325" r="3.5" fill="#ff79c6"/><circle cx="372" cy="340" r="3.5" fill="#ff79c6"/><circle cx="360" cy="355" r="3.5" fill="#ff79c6"/><circle cx="364" cy="370" r="3.5" fill="#ff79c6"/><path d="M400 310L402 295L406 280L398 265L406 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="400" cy="310" r="3.5" fill="#ff79c6"/><circle cx="402" cy="295" r="3.5" fill="#ff79c6"/><circle cx="406" cy="280" r="3.5" fill="#ff79c6"/><circle cx="398" cy="265" r="3.5" fill="#ff79c6"/><circle cx="406" cy="250" r="3.5" fill="#ff79c6"/><path d="M400 310L401 325L397 340L397 355L395 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="400" cy="310" r="3.5" fill="#ff79c6"/><circle cx="401" cy="325" r="3.5" fill="#ff79c6"/><circle cx="397" cy="340" r="3.5" fill="#ff79c6"/><circle cx="397" cy="355" r="3.5" fill="#ff79c6"/><circle cx="395" cy="370" r="3.5" fill="#ff79c6"/><path d="M434 310L428 295L429 280L437 265L441 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="434" cy="310" r="3.5" fill="#ff79c6"/><circle cx="428" cy="295" r="3.5" fill="#ff79c6"/><circle cx="429" cy="280" r="3.5" fill="#ff79c6"/><circle cx="437" cy="265" r="3.5" fill="#ff79c6"/><circle cx="441" cy="250" r="3.5" fill="#ff79c6"/><path d="M434 310L429 325L428 340L441 355L434 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="434" cy="310" r="3.5" fill="#ff79c6"/><circle cx="429" cy="325" r="3.5" fill="#ff79c6"/><circle cx="428" cy="340" r="3.5" fill="#ff79c6"/><circle cx="441" cy="355" r="3.5" fill="#ff79c6"/><circle cx="434" cy="370" r="3.5" fill="#ff79c6"/><path d="M468 310L467 295L464 280L469 265L473 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="468" cy="310" r="3.5" fill="#ff79c6"/><circle cx="467" cy="295" r="3.5" fill="#ff79c6"/><circle cx="464" cy="280" r="3.5" fill="#ff79c6"/><circle cx="469" cy="265" r="3.5" fill="#ff79c6"/><circle cx="473" cy="250" r="3.5" fill="#ff79c6"/><path d="M468 310L467 325L467 340L462 355L474 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="468" cy="310" r="3.5" fill="#ff79c6"/><circle cx="467" cy="325" r="3.5" fill="#ff79c6"/><circle cx="467" cy="340" r="3.5" fill="#ff79c6"/><circle cx="462" cy="355" r="3.5" fill="#ff79c6"/><circle cx="474" cy="370" r="3.5" fill="#ff79c6"/><path d="M502 310L495 295L502 280L507 265L497 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="502" cy="310" r="3.5" fill="#ff79c6"/><circle cx="495" cy="295" r="3.5" fill="#ff79c6"/><circle cx="502" cy="280" r="3.5" fill="#ff79c6"/><circle cx="507" cy="265" r="3.5" fill="#ff79c6"/><circle cx="497" cy="250" r="3.5" fill="#ff79c6"/><path d="M502 310L505 325L508 340L504 355L506 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="502" cy="310" r="3.5" fill="#ff79c6"/><circle cx="505" cy="325" r="3.5" fill="#ff79c6"/><circle cx="508" cy="340" r="3.5" fill="#ff79c6"/><circle cx="504" cy="355" r="3.5" fill="#ff79c6"/><circle cx="506" cy="370" r="3.5" fill="#ff79c6"/><path d="M536 310L530 295L535 280L531 265L541 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="536" cy="310" r="3.5" fill="#ff79c6"/><circle cx="530" cy="295" r="3.5" fill="#ff79c6"/><circle cx="535" cy="280" r="3.5" fill="#ff79c6"/><circle cx="531" cy="265" r="3.5" fill="#ff79c6"/><circle cx="541" cy="250" r="3.5" fill="#ff79c6"/><path d="M536 310L533 325L535 340L543 355L541 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="536" cy="310" r="3.5" fill="#ff79c6"/><circle cx="533" cy="325" r="3.5" fill="#ff79c6"/><circle cx="535" cy="340" r="3.5" fill="#ff79c6"/><circle cx="543" cy="355" r="3.5" fill="#ff79c6"/><circle cx="541" cy="370" r="3.5" fill="#ff79c6"/><path d="M570 310L577 295L569 280L570 265L573 250" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="570" cy="310" r="3.5" fill="#ff79c6"/><circle cx="577" cy="295" r="3.5" fill="#ff79c6"/><circle cx="569" cy="280" r="3.5" fill="#ff79c6"/><circle cx="570" cy="265" r="3.5" fill="#ff79c6"/><circle cx="573" cy="250" r="3.5" fill="#ff79c6"/><path d="M570 310L570 325L567 340L569 355L565 370" fill="none" stroke="#ff79c6" stroke-width="2"/><circle cx="570" cy="310" r="3.5" fill="#ff79c6"/><circle cx="570" cy="325" r="3.5" fill="#ff79c6"/><circle cx="567" cy="340" r="3.5" fill="#ff79c6"/><circle cx="569" cy="355" r="3.5" fill="#ff79c6"/><circle cx="565" cy="370" r="3.5" fill="#ff79c6"/><path d="M70 310L104 310L138 310L172 310L206 310L240 310L274 310" fill="none" stroke="#bd93f9" stroke-width="5"/><circle cx="70" cy="310" r="9" fill="#bd93f9"/><circle cx="104" cy="310" r="9" fill="#bd93f9"/><circle cx="138" cy="310" r="9" fill="#bd93f9"/><circle cx="172" cy="310" r="9" fill="#bd93f9"/><circle cx="206" cy="310" r="9" fill="#bd93f9"/><circle cx="240" cy="310" r="9" fill="#bd93f9"/><circle cx="274" cy="310" r="9" fill="#bd93f9"/><path d="M366 310L400 310L434 310L468 310L502 310L536 310L570 310" fill="none" stroke="#bd93f9" stroke-width="5"/><circle cx="366" cy="310" r="9" fill="#bd93f9"/><circle cx="400" cy="310" r="9" fill="#bd93f9"/><circle cx="434" cy="310" r="9" fill="#bd93f9"/><circle cx="468" cy="310" r="9" fill="#bd93f9"/><circle cx="502" cy="310" r="9" fill="#bd93f9"/><circle cx="536" cy="310" r="9" fill="#bd93f9"/><circle cx="570" cy="310" r="9" fill="#bd93f9"/><path d="M320 286l-9 20h14l-10 22" fill="none" stroke="#f8f8f2" stroke-width="3"/><path d="M62 310H32" stroke="#50fa7b" stroke-width="3"/><path d="M20 310l12 -7v14Z" fill="#50fa7b"/><path d="M578 310H608" stroke="#50fa7b" stroke-width="3"/><path d="M620 310l-12 -7v14Z" fill="#50fa7b"/><text x="320" y="400" fill="#f8f8f2" font-size="19" text-anchor="middle">bond breaks</text></svg>
       <figcaption>When the side chains of a bottlebrush polymer stick to a surface, they spread out to gain contact. This pulls the backbone taut, and the tension can break it. I studied this rupture with molecular dynamics simulations.</figcaption>
+    </figure>
+    <figure id="brush">
+      <canvas id="brush-canvas" role="img" aria-label="Animation: side chains of a bottlebrush polymer wiggle, stick to a surface, and stretch the backbone until bonds break."></canvas>
+      <div class="controls">
+        <label>Surface stickiness <input id="stick" type="range" min="0" max="1.3" step="0.05" value="1"></label>
+        <label>Side chain length <input id="side" type="range" min="2" max="9" value="6"></label>
+        <button id="brush-again" type="button">Start again</button>
+      </div>
+      <p id="brush-status" aria-live="polite"></p>
+      <figcaption>Watch from above as the side chains wiggle, stick to the substrate and pull on the backbone. Bonds glow red as tension rises and break at random. Longer side chains or a stickier surface break it more. This is a toy model, not my simulation data.</figcaption>
     </figure>
     <h3>Talks and posters</h3>
     <ul>
@@ -301,6 +313,182 @@
   reset();
   resize();
   if (!still.matches) tick();
+})();
+</script>
+<script id="brush-script">
+(() => {
+  const canvas = document.getElementById('brush-canvas');
+  const ctx = canvas.getContext('2d');
+  const stick = document.getElementById('stick');
+  const side = document.getElementById('side');
+  const status = document.getElementById('brush-status');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const BOND = 10;   // relaxed backbone bond, in pixels
+  const LINK = 8;    // side chain bond
+  let width, height, beads, broken, frame = 0, visible = false, running = !still.matches;
+
+  const noise = (size) => (Math.random() - 0.5) * size;
+
+  function reset() {
+    const count = Math.max(16, Math.floor((width - 30) / (BOND * 1.3)));
+    const length = +side.value;
+    const start = (width - (count - 1) * BOND) / 2;
+    beads = Array.from({ length: count }, (_, i) => ({
+      x: start + i * BOND,
+      y: height / 2 + noise(4),
+      chains: [-1, 1].map((sign) =>
+        Array.from({ length }, (_, k) => ({ dx: noise(10), dy: sign * (k + 1) * 4 + noise(10), stuck: false }))),
+    }));
+    broken = new Array(count - 1).fill(false);
+    status.textContent = 'Side chains are floating above the surface.';
+  }
+
+  // first and last bead of the fragment that each bond belongs to
+  function fragments() {
+    const out = [];
+    let first = 0;
+    for (let i = 0; i < beads.length; i++) {
+      if (i === beads.length - 1 || broken[i]) { out.push([first, i]); first = i + 1; }
+    }
+    return out;
+  }
+
+  const stuckFraction = (bead) => {
+    const all = bead.chains.flat();
+    return all.filter((m) => m.stuck).length / all.length;
+  };
+
+  // Tension is zero at a free end and saturates about one side chain length inside.
+  function tensions() {
+    const length = +side.value;
+    const out = new Array(broken.length).fill(0);
+    for (const [first, last] of fragments()) {
+      for (let i = first; i < last; i++) {
+        const fromEnd = Math.min(i - first + 1, last - i);
+        const stuck = (stuckFraction(beads[i]) + stuckFraction(beads[i + 1])) / 2;
+        out[i] = +stick.value * (length / 6) * stuck * Math.min(1, fromEnd / length);
+      }
+    }
+    return out;
+  }
+
+  function step() {
+    const s = +stick.value;
+    const tension = tensions();
+
+    // side chains wiggle; a bead can stick once the one before it has
+    for (const bead of beads) {
+      bead.chains.forEach((chain, c) => {
+        const sign = c ? 1 : -1;
+        chain.forEach((m, k) => {
+          if (!m.stuck && (k === 0 || chain[k - 1].stuck) && Math.random() < 0.012 * s) m.stuck = true;
+          const goalX = m.stuck ? 0 : Math.sin(k + bead.x) * 6;
+          const goalY = sign * (k + 1) * (m.stuck ? LINK : LINK * 0.45);
+          const pull = m.stuck ? 0.15 : 0.05;
+          const jiggle = m.stuck ? 0.7 : 4;
+          m.dx += (goalX - m.dx) * pull + noise(jiggle);
+          m.dy += (goalY - m.dy) * pull + noise(jiggle);
+        });
+      });
+    }
+
+    // backbone: springs that stretch with tension, plus thermal noise
+    for (let i = 0; i < broken.length; i++) {
+      if (broken[i]) continue;
+      const a = beads[i], b = beads[i + 1];
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const d = Math.hypot(dx, dy) || 1;
+      const move = ((d - BOND * (1 + 0.28 * tension[i])) / d) * 0.25;
+      a.x += dx * move; a.y += dy * move;
+      b.x -= dx * move; b.y -= dy * move;
+    }
+    for (const b of beads) {
+      b.x = Math.min(width - 8, Math.max(8, b.x + noise(0.35)));
+      b.y += noise(0.35) + (height / 2 - b.y) * 0.004;
+    }
+
+    // random scission: the chance rises steeply with tension
+    for (let i = 0; i < broken.length; i++) {
+      if (broken[i] || Math.random() >= 0.0007 * Math.exp(9 * (tension[i] - 1))) continue;
+      broken[i] = true;
+      beads.forEach((b, j) => { b.x += (j <= i ? -1 : 1) * 5; });   // recoil
+    }
+    return tension;
+  }
+
+  function draw(tension) {
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineCap = 'round';
+    for (const bead of beads) {
+      for (const chain of bead.chains) {
+        let px = bead.x, py = bead.y;
+        for (const m of chain) {
+          const x = bead.x + m.dx, y = bead.y + m.dy;
+          ctx.globalAlpha = m.stuck ? 1 : 0.45;
+          ctx.strokeStyle = ctx.fillStyle = m.stuck ? '#ff79c6' : '#8be9fd';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, m.stuck ? 3 : 2.4, 0, Math.PI * 2); ctx.fill();
+          px = x; py = y;
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 5;
+    for (let i = 0; i < broken.length; i++) {
+      if (broken[i]) continue;
+      ctx.strokeStyle = tension[i] > 0.85 ? '#ff5555' : tension[i] > 0.5 ? '#ffb86c' : '#bd93f9';
+      ctx.beginPath(); ctx.moveTo(beads[i].x, beads[i].y); ctx.lineTo(beads[i + 1].x, beads[i + 1].y); ctx.stroke();
+    }
+    ctx.fillStyle = '#bd93f9';
+    for (const b of beads) { ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill(); }
+  }
+
+  function report() {
+    const breaks = broken.filter(Boolean).length;
+    const total = beads.reduce((sum, b) => sum + stuckFraction(b), 0) / beads.length;
+    const sizes = fragments().map(([a, b]) => b - a + 1).join(', ');
+    const text = breaks
+      ? `${breaks} ${breaks === 1 ? 'break' : 'breaks'}. Fragment lengths: ${sizes}.`
+      : `${Math.round(total * 100)}% of side chain beads stuck. No breaks yet.`;
+    if (status.textContent !== text) status.textContent = text;
+  }
+
+  function tick() {
+    draw(step());
+    report();
+    frame = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    cancelAnimationFrame(frame);
+    if (running && visible) frame = requestAnimationFrame(tick);
+  }
+
+  function resize() {
+    if (canvas.clientWidth === width) return;
+    const ratio = devicePixelRatio || 1;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    reset();
+    draw(tensions());
+  }
+
+  function restart() {
+    reset();
+    running = true;
+    draw(tensions());
+    play();
+  }
+
+  document.getElementById('brush-again').addEventListener('click', restart);
+  side.addEventListener('input', restart);
+  addEventListener('resize', resize);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }, { threshold: 0.4 }).observe(canvas);
+  resize();
 })();
 </script>
 </body>
