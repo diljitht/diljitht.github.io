@@ -37,6 +37,8 @@
   p { margin: 0 0 1rem; max-width: 68ch; }
 
   header { padding-top: 3rem; }
+  .intro { display: flex; flex-wrap: wrap-reverse; gap: 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+  .portrait { width: 180px; height: 180px; object-fit: cover; object-position: 50% 30%; border-radius: 50%; border: 4px solid var(--purple); background: #fff; }
   .lede { font-size: 1.35rem; font-style: italic; }
   nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
@@ -70,8 +72,13 @@
 </head>
 <body>
 <header class="wrap">
-  <h1>Dr. Diljith T</h1>
-  <p class="lede">Physicist by education, tinkerer by compulsion.</p>
+  <div class="intro">
+    <div>
+      <h1>Dr. Diljith T</h1>
+      <p class="lede">Physicist by education, tinkerer by compulsion.</p>
+    </div>
+    <img class="portrait" src="photo.jpg" width="180" height="180" alt="Portrait of Dr. Diljith T">
+  </div>
   <p>I'm a Senior Research Associate at AmritaCREATE, Amrita Vishwa Vidyapeetham, working on quantum algorithms and scientific computing.</p>
   <nav aria-label="Sections and profiles">
     <a href="#research">Research</a>
