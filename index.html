@@ -44,7 +44,8 @@
   h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0 0 0.4rem; }
   h2 { font-size: 1.9rem; margin: 0 0 1rem; color: var(--purple); }
   h3 { font-size: 1.2rem; margin: 0 0 0.25rem; }
-  p { margin: 0 0 1rem; max-width: 68ch; }
+  p { margin: 0 0 1rem; }
+  p, figcaption, li { text-align: justify; hyphens: auto; }
 
   header { padding-top: 3rem; }
   .intro { display: flex; flex-wrap: wrap-reverse; gap: 1.5rem; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
@@ -55,7 +56,7 @@
   figure { margin: 2.5rem 0 1.75rem; }
   canvas { display: block; width: 100%; height: 14rem; border-block: 1px solid var(--line); }
   .controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: 1rem; font: 0.9rem var(--mono); }
-  .controls label { display: flex; align-items: center; gap: 0.75rem; }
+  .controls label { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   input[type="range"] { accent-color: var(--purple); }
   button {
     font: 500 0.9rem var(--mono);
@@ -66,13 +67,13 @@
     padding: 0.5rem 1rem;
     cursor: pointer;
   }
-  #status { font: 0.9rem var(--mono); min-height: 1.5em; margin: 0.75rem 0; }
+  #status { text-align: left; font: 0.9rem var(--mono); min-height: 1.5em; margin: 0.75rem 0; }
   figure > svg { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; }
-  figcaption { font-size: 1.05rem; max-width: 68ch; }
+  figcaption { font-size: 1.05rem; }
 
   section { padding-top: 4.5rem; }
   .paper { margin: 1.5rem 0; }
-  ul { padding-left: 1.2rem; max-width: 68ch; }
+  ul { padding-left: 1.2rem; }
   li { margin-bottom: 0.5rem; }
   section h3 { margin-top: 2rem; }
   .paper p { margin: 0; }
@@ -85,7 +86,7 @@
   .key { font: 0.85rem var(--mono); display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0 0 0.5rem; }
   output { min-width: 5ch; }
   #brush canvas { height: 21rem; }
-  #brush-status { font: 0.9rem var(--mono); min-height: 3em; margin: 0.75rem 0; }
+  #brush-status { text-align: left; font: 0.9rem var(--mono); min-height: 3em; margin: 0.75rem 0; }
   footer { margin-top: 4.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-style: italic; }
   svg.tex { display: inline-block; margin: 0; overflow: visible; fill: currentColor; }
   figure .axis { text-align: center; margin: 0; }
