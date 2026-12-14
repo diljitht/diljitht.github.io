@@ -127,13 +127,13 @@
   <figure id="target">
     <canvas id="search" role="img" aria-label="A protein slides, hops and diffuses until it finds the target site on a DNA strand."></canvas>
     <div class="controls">
-      <label>DNA–protein attraction <input id="attract" type="range" min="1" max="8" step="0.5" value="3"> <output id="attract-value" for="attract"></output></label>
+      <label>DNA–protein attraction <input id="attract" type="range" min="1" max="8" step="0.5" value="4.5"> <output id="attract-value" for="attract"></output></label>
       <button id="again" type="button">Search again</button>
     </div>
     <p id="status" aria-live="polite"></p>
     <p class="key"><span style="color:#bd93f9">■ sliding (1D)</span> <span style="color:#8be9fd">■ hopping</span> <span style="color:#ffb86c">■ diffusing (3D)</span></p>
     <canvas id="curve" role="img" aria-label="Bar chart of mean search time against attraction strength, split into sliding, hopping and 3D diffusion. Search is fastest at an intermediate attraction."></canvas>
-    <figcaption>A protein finds its target by combining 3D diffusion with sliding and hopping along DNA. With weak attraction it rarely stays on the strand; with strong attraction it gets stuck, crawling slowly over the same stretch. In between lies a fastest search. The bars show the average time this toy model needs at each strength, coloured by where the time goes. Units are arbitrary and not calibrated to my simulations. Background: <a href="https://doi.org/10.1039/D4CP01580K">Thonnekottu and Chatterjee (2024)</a>, <a href="https://doi.org/10.1529/biophysj.104.050765">Slutsky and Mirny (2004)</a> and <a href="https://arxiv.org/abs/1212.1601">Brackley et al. (2012)</a>.</figcaption>
+    <figcaption>A protein finds its target by combining 3D diffusion with sliding and hopping along DNA. With weak attraction it rarely stays on the strand; with strong attraction it gets stuck, crawling slowly over the same stretch. In between lies a fastest search. The target sits at the middle of a straight, rigid strand. The toy model is set to follow the trend in my coarse-grained simulations of that case, where the search is fastest near 4.5 kT; it is a simplified sketch, not the simulation itself. The bars show the average time it needs at each strength, coloured by where the time goes. Background: <a href="https://doi.org/10.1039/D4CP01580K">Thonnekottu and Chatterjee (2024)</a>, <a href="https://doi.org/10.1529/biophysj.104.050765">Slutsky and Mirny (2004)</a> and <a href="https://arxiv.org/abs/1212.1601">Brackley et al. (2012)</a>.</figcaption>
   </figure>
 
     <h3>Publications</h3>
@@ -232,15 +232,17 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const REACH = 0.012;      // how close counts as finding the target
   const HOP = 6;            // steps spent in one hop
+  const TARGET = 0.5;       // the target sits at the middle of the strand
   const COLOURS = ['#bd93f9', '#8be9fd', '#ffb86c'];
-  let width, height, target, pos, move, time, found, frame = 0, table = [];
+  let width, height, pos, move, time, found, frame = 0, table = [], trails = [];
 
-  // How the attraction e (in units of kT) changes the motion. Illustrative values.
+  // How the attraction e (in units of kT) changes the motion. Chosen to follow the trend in
+  // Thonnekottu and Chatterjee (2024), rigid DNA with a central target.
   const rates = (e) => ({
-    step: 0.006 * Math.exp(-0.22 * (e - 4)),              // sliding gets slower
-    off: Math.min(1, 1 / (32 * Math.exp(0.8 * (e - 4)))), // letting go gets rarer
-    hop: 0.15 + 0.6 / (1 + Math.exp(-(e - 3))),           // more likely to come straight back
-    far: Math.round(30 * (1 + 1.5 * Math.exp(-(e - 1)))), // weak attraction: harder to land
+    step: 0.006 * Math.exp(-0.044 * (e - 4.5)),                // sliding gets slower
+    off: Math.min(1, 0.045 * Math.exp(-0.83 * (e - 4.5))),     // letting go gets rarer
+    hop: 0.15 + 0.6 / (1 + Math.exp(-(e - 3))),                // more likely to come straight back
+    far: Math.round(36 * (1 + 2.65 * Math.exp(-0.33 * (e - 1)))), // weak attraction: harder to land
   });
 
   const bounce = (x) => (x < 0 ? -x : x > 1 ? 2 - x : x);
@@ -262,17 +264,16 @@
       const k = rates(e);
       const sum = [0, 0, 0];
       for (let n = 0; n < 500; n++) {
-        const goal = 0.1 + random() * 0.8;
         let x = random();
         for (let i = 0; i < 100000; i++) {
           const next = slide(x, k, random);
           x = next.x;
           sum[0]++;
-          if (Math.abs(x - goal) < REACH) break;
+          if (Math.abs(x - TARGET) < REACH) break;
           if (next.jump) {
             x = next.jump.to;
             sum[next.jump.phase] += next.jump.frames;
-            if (Math.abs(x - goal) < REACH) break;
+            if (Math.abs(x - TARGET) < REACH) break;
           }
         }
       }
@@ -282,6 +283,28 @@
 
   const strandY = (x, phase = 0) => height * 0.62 + Math.sin((x * width) / 18 + phase) * 16;
   const toX = (u) => 12 + u * (width - 24);
+
+  // A random walk that starts and ends at zero.
+  function bridge(n, size) {
+    const walk = [0];
+    for (let i = 1; i <= n; i++) walk.push(walk[i - 1] + (Math.random() - 0.5) * size);
+    return walk.map((v, i) => v - (walk[n] * i) / n);
+  }
+
+  // A new random route for each flight: u runs along the DNA, up is the height above it.
+  function flight(m) {
+    const n = m.frames;
+    const across = bridge(n, m.phase === 1 ? 0.03 : 0.09);
+    const up = bridge(n, m.phase === 1 ? 0.14 : 0.24);
+    const points = up.map((v, i) => ({
+      u: bounce(m.from + (m.to - m.from) * (i / n) + across[i]),
+      up: Math.min(0.46, Math.abs(v)),
+    }));
+    return { points, colour: COLOURS[m.phase], upto: 0 };
+  }
+
+  const restY = () => height * 0.62 - 22;
+  const spot = (point) => [toX(point.u), restY() - point.up * height];
 
   function fit(el, context) {
     const ratio = devicePixelRatio || 1;
@@ -308,15 +331,18 @@
       ctx.stroke();
     }
     ctx.fillStyle = '#50fa7b';
-    ctx.fillRect(toX(target) - 4, height * 0.62 - 26, 8, 52);
+    ctx.fillRect(toX(TARGET) - 4, height * 0.62 - 26, 8, 52);
 
-    let x = toX(pos);
-    let y = height * 0.62 - 22;
-    if (move) {
-      const t = move.t / move.frames;
-      x = toX(move.from + (move.to - move.from) * t);
-      y -= Math.sin(Math.PI * t) * height * (move.phase === 1 ? 0.14 : 0.42);
-    }
+    trails.forEach((trail, i) => {
+      ctx.strokeStyle = trail.colour;
+      ctx.globalAlpha = i === trails.length - 1 ? 0.8 : 0.25;
+      ctx.beginPath();
+      for (const point of trail.points.slice(0, trail.upto + 1)) ctx.lineTo(...spot(point));
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+
+    const [x, y] = move ? spot(trails[trails.length - 1].points[move.t]) : [toX(pos), restY()];
     ctx.fillStyle = found ? '#50fa7b' : move ? COLOURS[move.phase] : '#f8f8f2';
     ctx.beginPath();
     ctx.arc(x, y, 10, 0, Math.PI * 2);
@@ -329,13 +355,13 @@
     const column = (w - 2 * left) / table.length;
     const totals = table.map((row) => row.parts.reduce((sum, v) => sum + v, 0));
     const best = totals.indexOf(Math.min(...totals));
-    const limit = 4000;   // taller bars are cut off so the minimum stays visible
+    const limit = Math.max(...totals);
     plot.clearRect(0, 0, w, h);
     plot.font = '13px "Fira Code", monospace';
     plot.textAlign = 'center';
     table.forEach((row, i) => {
       const x = left + i * column + 2;
-      const tall = (Math.min(totals[i], limit) / limit) * (bottom - top);
+      const tall = (totals[i] / limit) * (bottom - top);
       plot.globalAlpha = row.e === +slider.value ? 1 : 0.5;
       let y = bottom;
       row.parts.forEach((part, j) => {
@@ -348,7 +374,6 @@
       plot.fillStyle = '#f8f8f2';
       if (Number.isInteger(row.e)) plot.fillText(row.e, x + column / 2 - 2, bottom + 16);
       if (row.e === +slider.value) plot.fillRect(x, bottom + 2, column - 4, 3);
-      if (totals[i] > limit) plot.fillText('↑', x + column / 2 - 2, top - 3);
       if (i === best) {
         plot.fillStyle = '#50fa7b';
         plot.fillText('fastest', x + column / 2 - 2, y - 7);
@@ -366,22 +391,28 @@
     status.textContent = `${found ? 'Target found after' : 'Searching:'} ${total} steps. Sliding ${one}%, hopping ${hops}%, 3D ${three}%.`;
   }
 
-  function tick() {
-    const k = rates(+slider.value);
+  function advance(k) {
     if (move) {
       time[move.phase]++;
-      if (++move.t >= move.frames) {
+      trails[trails.length - 1].upto = ++move.t;
+      if (move.t >= move.frames) {
         pos = move.to;
         move = null;
-        found = Math.abs(pos - target) < REACH;
+        found = Math.abs(pos - TARGET) < REACH;
       }
     } else {
       const next = slide(pos, k, Math.random);
       pos = next.x;
       move = next.jump;
       time[0]++;
-      if (Math.abs(pos - target) < REACH) { found = true; move = null; }
+      if (Math.abs(pos - TARGET) < REACH) { found = true; move = null; }
+      if (move) trails = [...trails.slice(-3), flight(move)];
     }
+  }
+
+  function tick() {
+    const k = rates(+slider.value);
+    for (let i = 0; i < 2 && !found; i++) advance(k);
     draw();
     report();
     if (!found) frame = requestAnimationFrame(tick);
@@ -389,9 +420,9 @@
 
   function reset() {
     cancelAnimationFrame(frame);
-    target = 0.1 + Math.random() * 0.8;
     pos = Math.random();
     move = null;
+    trails = [];
     time = [0, 0, 0];
     found = false;
     status.textContent = '';
