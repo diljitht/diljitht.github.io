@@ -80,7 +80,7 @@
   @media (max-width: 600px) {
     figure svg text { font-size: 26px; }
   }
-  #brush canvas { height: 20rem; }
+  #brush canvas { height: 21rem; }
   #brush-status { font: 0.9rem var(--mono); min-height: 3em; margin: 0.75rem 0; }
   footer { margin-top: 4.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-style: italic; }
 </style>
@@ -159,7 +159,7 @@
         <button id="brush-again" type="button">Start again</button>
       </div>
       <p id="brush-status" aria-live="polite"></p>
-      <figcaption>Watch from above as the side chains wiggle, stick to the substrate and pull on the backbone. Bonds glow red as tension rises and break at random. Longer side chains or a stickier surface break it more. This is a toy model, not my simulation data.</figcaption>
+      <figcaption>The polymer floats and wiggles above the substrate until its side chains stick and pull on the backbone. Bonds glow red as tension rises and break at random. Longer side chains or a stickier surface break it more. This is a toy model, not my simulation data.</figcaption>
     </figure>
     <h3>Talks and posters</h3>
     <ul>
@@ -325,22 +325,27 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const BOND = 10;   // relaxed backbone bond, in pixels
   const LINK = 8;    // side chain bond
-  let width, height, beads, broken, frame = 0, visible = false, running = !still.matches;
+  const LIFT = 80;   // starting height of the backbone
+  let zoom = 1, age = 0, width, height, beads, broken, frame = 0, visible = false, running = !still.matches;
 
   const noise = (size) => (Math.random() - 0.5) * size;
 
   function reset() {
-    const count = Math.max(16, Math.floor((width - 30) / (BOND * 1.3)));
+    const count = Math.max(14, Math.floor((width - 110) / (BOND * 1.3)));
     const length = +side.value;
     const start = (width - (count - 1) * BOND) / 2;
     beads = Array.from({ length: count }, (_, i) => ({
       x: start + i * BOND,
-      y: height / 2 + noise(4),
+      y: 18 * Math.sin(i / 4) + noise(8),
+      z: LIFT + 14 * Math.sin(i / 3) + noise(8),
+      vx: 0, vy: 0, vz: 0,
       chains: [-1, 1].map((sign) =>
-        Array.from({ length }, (_, k) => ({ dx: noise(10), dy: sign * (k + 1) * 4 + noise(10), stuck: false }))),
+        Array.from({ length }, (_, k) => ({ dx: noise(8), dy: sign * (k + 1) * 3 + noise(8), dz: noise(12), x: 0, y: 0, z: 0, stuck: false }))),
     }));
+    for (const b of beads) b.chains.flat().forEach((m) => { m.x = b.x + m.dx; m.y = b.y + m.dy; m.z = b.z + m.dz; });
     broken = new Array(count - 1).fill(false);
-    status.textContent = 'Side chains are floating above the surface.';
+    age = 0;
+    status.textContent = 'The polymer is floating above the substrate.';
   }
 
   // first and last bead of the fragment that each bond belongs to
@@ -375,73 +380,149 @@
   function step() {
     const s = +stick.value;
     const tension = tensions();
+    age += s;
 
-    // side chains wiggle; a bead can stick once the one before it has
+    // side chain beads wiggle and droop; one can stick when it touches the substrate
     for (const bead of beads) {
       bead.chains.forEach((chain, c) => {
         const sign = c ? 1 : -1;
         chain.forEach((m, k) => {
-          if (!m.stuck && (k === 0 || chain[k - 1].stuck) && Math.random() < 0.012 * s) m.stuck = true;
-          const goalX = m.stuck ? 0 : Math.sin(k + bead.x) * 6;
-          const goalY = sign * (k + 1) * (m.stuck ? LINK : LINK * 0.45);
-          const pull = m.stuck ? 0.15 : 0.05;
-          const jiggle = m.stuck ? 0.7 : 4;
-          m.dx += (goalX - m.dx) * pull + noise(jiggle);
-          m.dy += (goalY - m.dy) * pull + noise(jiggle);
+          if (!m.stuck && m.z < 9 && Math.random() < 0.05 * s) m.stuck = true;
+          if (m.stuck) {
+            // spread flat on the substrate, away from the backbone
+            m.x += (bead.x - m.x) * 0.12 + noise(0.5);
+            m.y += (sign * (k + 1) * LINK - m.y) * 0.08 + noise(0.5);
+            m.z *= 0.88;
+          } else {
+            m.dx = m.dx * 0.9 + noise(5);
+            m.dy = m.dy * 0.9 + sign * (k + 1) * 0.35 + noise(5);
+            m.dz = m.dz * 0.9 + noise(6) - (k + 1) * 0.25;
+            m.x += (bead.x + m.dx - m.x) * 0.3;
+            m.y += (bead.y + m.dy - m.y) * 0.3;
+            m.z = Math.max(0, m.z + (bead.z + m.dz - m.z) * 0.3);
+          }
         });
       });
     }
 
-    // backbone: springs that stretch with tension, plus thermal noise
+    // backbone beads wiggle freely while floating, much less once held down
+    for (const b of beads) {
+      const held = stuckFraction(b);
+      const kick = 1.5 * (1 - 0.8 * held);
+      b.vx = b.vx * 0.85 + noise(kick * 0.4);
+      b.vy = b.vy * 0.85 + noise(kick);
+      b.vz = b.vz * 0.85 + noise(kick);
+      b.x += b.vx;
+      b.y += b.vy - b.y * (0.008 + 0.05 * held);
+      b.z = Math.max(6, b.z + b.vz + (Math.max(9, LIFT - age * 0.16) * (1 - held) + 9 * held - b.z) * 0.03);
+      b.x = Math.min(width - 55, Math.max(55, b.x));
+    }
+
+    // bonds are springs that stretch with tension; neighbours keep the chain smooth
     for (let i = 0; i < broken.length; i++) {
       if (broken[i]) continue;
       const a = beads[i], b = beads[i + 1];
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const d = Math.hypot(dx, dy) || 1;
-      const move = ((d - BOND * (1 + 0.28 * tension[i])) / d) * 0.25;
-      a.x += dx * move; a.y += dy * move;
-      b.x -= dx * move; b.y -= dy * move;
+      const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+      const d = Math.hypot(dx, dy, dz) || 1;
+      const move = ((d - BOND * (1 + 0.28 * tension[i])) / d) * 0.3;
+      a.x += dx * move; a.y += dy * move; a.z += dz * move;
+      b.x -= dx * move; b.y -= dy * move; b.z -= dz * move;
     }
-    for (const b of beads) {
-      b.x = Math.min(width - 8, Math.max(8, b.x + noise(0.35)));
-      b.y += noise(0.35) + (height / 2 - b.y) * 0.004;
+    for (let i = 1; i < beads.length - 1; i++) {
+      if (broken[i - 1] || broken[i]) continue;
+      beads[i].y += ((beads[i - 1].y + beads[i + 1].y) / 2 - beads[i].y) * 0.2;
+      beads[i].z += ((beads[i - 1].z + beads[i + 1].z) / 2 - beads[i].z) * 0.2;
     }
 
     // random scission: the chance rises steeply with tension
     for (let i = 0; i < broken.length; i++) {
       if (broken[i] || Math.random() >= 0.0007 * Math.exp(9 * (tension[i] - 1))) continue;
       broken[i] = true;
-      beads.forEach((b, j) => { b.x += (j <= i ? -1 : 1) * 5; });   // recoil
+      beads.forEach((b, j) => { b.x += (j <= i ? -1 : 1) * 8; });   // recoil
     }
     return tension;
+  }
+
+  // tilted view: y goes into the screen, z goes up
+  const project = (x, y, z) => [x + y * 0.45, height * 0.68 - z - y * 0.62];
+
+  function quad(points, colour) {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    points.forEach(([x, y, z], i) => ctx[i ? 'lineTo' : 'moveTo'](...project(x, y, z)));
+    ctx.fill();
+  }
+
+  function ball(x, y, radius, colour) {
+    ctx.fillStyle = colour;
+    ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    ctx.beginPath(); ctx.arc(x - radius * 0.3, y - radius * 0.3, radius * 0.3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function substrate() {
+    const l = 38, r = width - 38, front = -82, back = 82;
+    quad([[l, front, 0], [r, front, 0], [r, back, 0], [l, back, 0]], '#4d5272');
+    quad([[l, front, 0], [r, front, 0], [r, front, -16], [l, front, -16]], '#6272a4');
+    ctx.strokeStyle = 'rgba(248, 248, 242, 0.12)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = l + 40; x < r; x += 40) { ctx.moveTo(...project(x, front, 0)); ctx.lineTo(...project(x, back, 0)); }
+    for (let y = front + 41; y < back; y += 41) { ctx.moveTo(...project(l, y, 0)); ctx.lineTo(...project(r, y, 0)); }
+    ctx.stroke();
+    ctx.fillStyle = '#f8f8f2';
+    ctx.font = '15px "STIX Two Text", serif';
+    const [tx, ty] = project(l + 10, front, -13);
+    ctx.fillText('substrate', tx, ty);
   }
 
   function draw(tension) {
     ctx.clearRect(0, 0, width, height);
     ctx.lineCap = 'round';
-    for (const bead of beads) {
+    substrate();
+
+    // shadows show how high each bead is
+    ctx.fillStyle = 'rgba(20, 20, 28, 0.35)';
+    for (const b of beads) {
+      ctx.beginPath(); ctx.ellipse(...project(b.x, b.y, 0), 6, 3, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // collect everything with its depth, then paint from back to front
+    const items = [];
+    const line = (a, b, colour, size) => items.push([(a.y + b.y) / 2 + 0.1, () => {
+      ctx.strokeStyle = colour; ctx.lineWidth = size;
+      ctx.beginPath(); ctx.moveTo(...project(a.x, a.y, a.z)); ctx.lineTo(...project(b.x, b.y, b.z)); ctx.stroke();
+    }]);
+    const sphere = (p, radius, colour) => items.push([p.y - p.z * 0.001, () => ball(...project(p.x, p.y, p.z), radius, colour)]);
+
+    beads.forEach((bead, i) => {
       for (const chain of bead.chains) {
-        let px = bead.x, py = bead.y;
+        let previous = bead;
         for (const m of chain) {
-          const x = bead.x + m.dx, y = bead.y + m.dy;
-          ctx.globalAlpha = m.stuck ? 1 : 0.45;
-          ctx.strokeStyle = ctx.fillStyle = m.stuck ? '#ff79c6' : '#8be9fd';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
-          ctx.beginPath(); ctx.arc(x, y, m.stuck ? 3 : 2.4, 0, Math.PI * 2); ctx.fill();
-          px = x; py = y;
+          const colour = m.stuck ? '#ff79c6' : '#8be9fd';
+          line(previous, m, colour, 1.8);
+          sphere(m, 3.2, colour);
+          previous = m;
         }
       }
-    }
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = 5;
-    for (let i = 0; i < broken.length; i++) {
-      if (broken[i]) continue;
-      ctx.strokeStyle = tension[i] > 0.85 ? '#ff5555' : tension[i] > 0.5 ? '#ffb86c' : '#bd93f9';
-      ctx.beginPath(); ctx.moveTo(beads[i].x, beads[i].y); ctx.lineTo(beads[i + 1].x, beads[i + 1].y); ctx.stroke();
-    }
-    ctx.fillStyle = '#bd93f9';
-    for (const b of beads) { ctx.beginPath(); ctx.arc(b.x, b.y, 4.5, 0, Math.PI * 2); ctx.fill(); }
+      if (i < broken.length && !broken[i]) {
+        line(bead, beads[i + 1], tension[i] > 0.85 ? '#ff5555' : tension[i] > 0.5 ? '#ffb86c' : '#bd93f9', 5);
+      }
+      sphere(bead, 6, '#bd93f9');
+    });
+    items.sort((a, b) => b[0] - a[0]).forEach(([, paint]) => paint());
+
+    // a lightning mark above every broken bond
+    ctx.strokeStyle = '#f1fa8c';
+    ctx.lineWidth = 2;
+    broken.forEach((isBroken, i) => {
+      if (!isBroken) return;
+      const a = beads[i], b = beads[i + 1];
+      const [x, y] = project((a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2 + 24);
+      ctx.beginPath();
+      ctx.moveTo(x + 3, y - 10); ctx.lineTo(x - 4, y + 1); ctx.lineTo(x + 3, y + 1); ctx.lineTo(x - 3, y + 12);
+      ctx.stroke();
+    });
   }
 
   function report() {
@@ -466,13 +547,15 @@
   }
 
   function resize() {
-    if (canvas.clientWidth === width) return;
+    const wide = canvas.clientWidth > 600 ? 1.45 : 1;
+    if (canvas.clientWidth / wide === width) return;
+    zoom = wide;
     const ratio = devicePixelRatio || 1;
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    width = canvas.clientWidth / zoom;
+    height = canvas.clientHeight / zoom;
+    canvas.width = canvas.clientWidth * ratio;
+    canvas.height = canvas.clientHeight * ratio;
+    ctx.setTransform(ratio * zoom, 0, 0, ratio * zoom, 0, 0);
     reset();
     draw(tensions());
   }
