@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Diljith T: quantum computing, physics and Linux</title>
+<meta name="description" content="Diljith T: quantum computing and scientific computing, research in biophysics, teaching, and Linux projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #282a36;
+    --line: #44475a;
+    --text: #f8f8f2;
+    --purple: #bd93f9;
+    --pink: #ff79c6;
+    --green: #50fa7b;
+    --mono: "Fira Code", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1.15rem/1.65 "STIX Two Text", Georgia, serif;
+  }
+  .wrap { width: min(100% - 2.5rem, 52rem); margin-inline: auto; }
+  a { color: var(--purple); text-underline-offset: 0.2em; }
+  a:hover { color: var(--pink); }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+  h1, h2, h3 { line-height: 1.2; font-weight: 600; }
+  h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin: 0 0 0.4rem; }
+  h2 { font-size: 1.9rem; margin: 0 0 1rem; color: var(--purple); }
+  h3 { font-size: 1.2rem; margin: 0 0 0.25rem; }
+  p { margin: 0 0 1rem; max-width: 68ch; }
+
+  header { padding-top: 3rem; }
+  .lede { font-size: 1.35rem; font-style: italic; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+
+  figure { margin: 2.5rem 0 1.75rem; }
+  canvas { display: block; width: 100%; height: 14rem; border-block: 1px solid var(--line); }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; margin-top: 1rem; font: 0.9rem var(--mono); }
+  .controls label { display: flex; align-items: center; gap: 0.75rem; }
+  input[type="range"] { accent-color: var(--purple); }
+  button {
+    font: 500 0.9rem var(--mono);
+    color: var(--bg);
+    background: var(--green);
+    border: 0;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  #status { font: 0.9rem var(--mono); min-height: 1.5em; margin: 0.75rem 0; }
+  figure svg { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; }
+  figcaption { font-size: 1rem; font-style: italic; max-width: 68ch; }
+
+  section { padding-top: 4.5rem; }
+  .paper { margin: 1.5rem 0; }
+  ul { padding-left: 1.2rem; max-width: 68ch; }
+  li { margin-bottom: 0.5rem; }
+  section h3 { margin-top: 2rem; }
+  .paper p { margin: 0; }
+  .project img { width: 100%; height: auto; margin: 0.5rem 0 1rem; }
+  footer { margin-top: 4.5rem; padding-block: 2rem 3rem; border-top: 1px solid var(--line); font-style: italic; }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Dr. Diljith T</h1>
+  <p class="lede">Physicist by education, tinkerer by compulsion.</p>
+  <p>I'm a Senior Research Associate at AmritaCREATE, Amrita Vishwa Vidyapeetham, working on quantum algorithms and scientific computing.</p>
+  <nav aria-label="Sections and profiles">
+    <a href="#research">Research</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#background">Background</a>
+    <a href="#projects">Projects</a>
+    <a href="#tinkering">Tinkering</a>
+    <a href="https://github.com/diljitht">GitHub</a>
+    <a href="https://orcid.org/0000-0001-5963-4049">ORCID</a>
+  </nav>
+
+  <figure>
+    <canvas id="search" role="img" aria-label="A protein slides and jumps along a DNA strand until it finds its target site."></canvas>
+    <div class="controls">
+      <label>Time spent sliding <input id="slide" type="range" min="5" max="300" value="60"></label>
+      <button id="again" type="button">Search again</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <figcaption>How does a protein find one address on a long DNA molecule? It slides along the strand, lets go, and tries somewhere else. Change how long it holds on and see what happens. This is a toy model, not research data.</figcaption>
+  </figure>
+</header>
+
+<main class="wrap">
+  <section id="research">
+    <h2>Research</h2>
+    <p>My current work sits where quantum computing meets computational mathematics: the mathematical foundations of quantum algorithms, implementing them in Qiskit, and numerical methods for science and engineering.</p>
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-label="Quantum circuit: a Hadamard gate on the first qubit, a controlled-NOT onto the second, then measurement giving 00 or 11 equally often."><text x="30" y="66" fill="#f8f8f2" font-size="19" text-anchor="middle">|0⟩</text><text x="30" y="146" fill="#f8f8f2" font-size="19" text-anchor="middle">|0⟩</text><path d="M55 60H420" fill="none" stroke="#44475a" stroke-width="3" stroke-linecap="round"/><path d="M55 140H420" fill="none" stroke="#44475a" stroke-width="3" stroke-linecap="round"/><rect x="110" y="37" width="46" height="46" rx="4" fill="#bd93f9"/><text x="133" y="68" fill="#282a36" font-size="24" text-anchor="middle">H</text><path d="M250 60V156" fill="none" stroke="#50fa7b" stroke-width="3" stroke-linecap="round"/><circle cx="250" cy="60" r="8" fill="#50fa7b"/><circle cx="250" cy="140" r="16" fill="none" stroke="#50fa7b" stroke-width="3"/><path d="M234 140H266" fill="none" stroke="#50fa7b" stroke-width="3" stroke-linecap="round"/><rect x="340" y="37" width="46" height="46" rx="4" fill="#282a36" stroke="#8be9fd" stroke-width="2"/><path d="M350 69a13 13 0 0 1 26 0M363 69l10 -20" fill="none" stroke="#8be9fd" stroke-width="2" stroke-linecap="round"/><rect x="340" y="117" width="46" height="46" rx="4" fill="#282a36" stroke="#8be9fd" stroke-width="2"/><path d="M350 149a13 13 0 0 1 26 0M363 149l10 -20" fill="none" stroke="#8be9fd" stroke-width="2" stroke-linecap="round"/><rect x="490" y="50" width="42" height="100" fill="#bd93f9"/><rect x="570" y="50" width="42" height="100" fill="#ff79c6"/><text x="511" y="40" fill="#f8f8f2" font-size="19" text-anchor="middle">50%</text><text x="591" y="40" fill="#f8f8f2" font-size="19" text-anchor="middle">50%</text><text x="511" y="178" fill="#f8f8f2" font-size="19" text-anchor="middle">00</text><text x="591" y="178" fill="#f8f8f2" font-size="19" text-anchor="middle">11</text></svg>
+      <figcaption>A first circuit in Qiskit: a Hadamard gate and a controlled-NOT entangle two qubits, so measuring them gives 00 or 11 with equal probability.</figcaption>
+    </figure>
+    <p>Before that I worked on stochastic processes, first-passage-time analysis and soft matter, using coarse-grained and atomistic molecular dynamics. A central question was target search: how proteins combine one-dimensional sliding along DNA with three-dimensional diffusion to reach the right site.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 240" role="img" aria-label="A protein slides along DNA, hops a short distance, or leaves and diffuses in three dimensions before rejoining elsewhere."><polyline points="20,188.9 24,188.9 28,188.2 32,186.8 36,184.9 40,182.5 44,180.0 48,177.5 52,175.1 56,173.2 60,171.8 64,171.1 68,171.1 72,171.8 76,173.2 80,175.2 84,177.5 88,180.0 92,182.6 96,184.9 100,186.8 104,188.2 108,188.9 112,188.9 116,188.2 120,186.8 124,184.8 128,182.5 132,180.0 136,177.4 140,175.1 144,173.2 148,171.8 152,171.1 156,171.1 160,171.8 164,173.2 168,175.2 172,177.5 176,180.0 180,182.6 184,184.9 188,186.8 192,188.2 196,188.9 200,188.9 204,188.2 208,186.8 212,184.8 216,182.5 220,179.9 224,177.4 228,175.1 232,173.2 236,171.8 240,171.1 244,171.1 248,171.8 252,173.2 256,175.2 260,177.5 264,180.1 268,182.6 272,184.9 276,186.8 280,188.2 284,188.9 288,188.9 292,188.2 296,186.8 300,184.8 304,182.5 308,179.9 312,177.4 316,175.1 320,173.1 324,171.8 328,171.1 332,171.1 336,171.8 340,173.3 344,175.2 348,177.6 352,180.1 356,182.6 360,184.9 364,186.9 368,188.2 372,188.9 376,188.9 380,188.1 384,186.7 388,184.8 392,182.4 396,179.9 400,177.4 404,175.0 408,173.1 412,171.8 416,171.1 420,171.1 424,171.9 428,173.3 432,175.2 436,177.6 440,180.1 444,182.6 448,185.0 452,186.9 456,188.2 460,188.9 464,188.9 468,188.1 472,186.7 476,184.8 480,182.4 484,179.9 488,177.3 492,175.0 496,173.1 500,171.8 504,171.1 508,171.1 512,171.9 516,173.3 520,175.2 524,177.6 528,180.1 532,182.7 536,185.0 540,186.9 544,188.2 548,188.9 552,188.9 556,188.1 560,186.7 564,184.7 568,182.4 572,179.9 576,177.3 580,175.0 584,173.1 588,171.8 592,171.1 596,171.1 600,171.9 604,173.3 608,175.3 612,177.6 616,180.2 620,182.7" fill="none" stroke="#bd93f9" stroke-width="2.5"/><polyline points="20,171.1 24,171.1 28,171.8 32,173.2 36,175.1 40,177.5 44,180.0 48,182.5 52,184.9 56,186.8 60,188.2 64,188.9 68,188.9 72,188.2 76,186.8 80,184.8 84,182.5 88,180.0 92,177.4 96,175.1 100,173.2 104,171.8 108,171.1 112,171.1 116,171.8 120,173.2 124,175.2 128,177.5 132,180.0 136,182.6 140,184.9 144,186.8 148,188.2 152,188.9 156,188.9 160,188.2 164,186.8 168,184.8 172,182.5 176,180.0 180,177.4 184,175.1 188,173.2 192,171.8 196,171.1 200,171.1 204,171.8 208,173.2 212,175.2 216,177.5 220,180.1 224,182.6 228,184.9 232,186.8 236,188.2 240,188.9 244,188.9 248,188.2 252,186.8 256,184.8 260,182.5 264,179.9 268,177.4 272,175.1 276,173.2 280,171.8 284,171.1 288,171.1 292,171.8 296,173.2 300,175.2 304,177.5 308,180.1 312,182.6 316,184.9 320,186.9 324,188.2 328,188.9 332,188.9 336,188.2 340,186.7 344,184.8 348,182.4 352,179.9 356,177.4 360,175.1 364,173.1 368,171.8 372,171.1 376,171.1 380,171.9 384,173.3 388,175.2 392,177.6 396,180.1 400,182.6 404,185.0 408,186.9 412,188.2 416,188.9 420,188.9 424,188.1 428,186.7 432,184.8 436,182.4 440,179.9 444,177.4 448,175.0 452,173.1 456,171.8 460,171.1 464,171.1 468,171.9 472,173.3 476,175.2 480,177.6 484,180.1 488,182.7 492,185.0 496,186.9 500,188.2 504,188.9 508,188.9 512,188.1 516,186.7 520,184.8 524,182.4 528,179.9 532,177.3 536,175.0 540,173.1 544,171.8 548,171.1 552,171.1 556,171.9 560,173.3 564,175.3 568,177.6 572,180.1 576,182.7 580,185.0 584,186.9 588,188.2 592,188.9 596,188.9 600,188.1 604,186.7 608,184.7 612,182.4 616,179.8 620,177.3" fill="none" stroke="#ff79c6" stroke-width="2.5"/><circle cx="70" cy="156" r="13" fill="#f8f8f2"/><path d="M90 156H160" fill="none" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 -6L-12 6Z" fill="#f8f8f2" transform="translate(172 156) rotate(0)"/><text x="120" y="224" fill="#f8f8f2" font-size="19" text-anchor="middle">slide (1D)</text><circle cx="235" cy="156" r="13" fill="#8be9fd"/><path d="M248 148Q285 100 322 148" fill="none" stroke="#8be9fd" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M0 0L-12 -6L-12 6Z" fill="#8be9fd" transform="translate(326 156) rotate(55)"/><text x="285" y="224" fill="#8be9fd" font-size="19" text-anchor="middle">hop</text><circle cx="385" cy="156" r="13" fill="#ffb86c"/><path d="M395 143C390 80 440 110 450 60S520 30 500 85S570 100 575 145" fill="none" stroke="#ffb86c" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 7"/><path d="M0 0L-12 -6L-12 6Z" fill="#ffb86c" transform="translate(577 156) rotate(85)"/><text x="480" y="224" fill="#ffb86c" font-size="19" text-anchor="middle">diffuse (3D)</text><rect x="596" y="158" width="10" height="44" fill="#50fa7b"/><text x="601" y="126" fill="#50fa7b" font-size="19" text-anchor="middle">target</text></svg>
+      <figcaption>Facilitated diffusion: mixing these moves can find a target faster than 3D diffusion alone.</figcaption>
+    </figure>
+    <h3>Publications</h3>
+    <article class="paper">
+      <h3><a href="https://doi.org/10.1039/D4CP01580K">Probing the modulation in facilitated diffusion guided by DNA–protein interactions in target search processes</a></h3>
+      <p>D. Thonnekottu and D. Chatterjee, <em>Physical Chemistry Chemical Physics</em> 26, 20296–20309 (2024)</p>
+      <p>Coarse-grained molecular dynamics simulations measuring how the balance of 1D and 3D diffusion changes for flexible and rigid DNA.</p>
+    </article>
+
+    <article class="paper">
+      <h3><a href="https://doi.org/10.1021/acs.jpcb.0c00086">CRISPR–Cas9 genome interrogation: a facilitated subdiffusive target search strategy</a></h3>
+      <p>D. Thonnekottu and D. Chatterjee, <em>The Journal of Physical Chemistry B</em> 124, 3271–3282 (2020)</p>
+    </article>
+
+    <figure>
+      <svg viewBox="0 0 640 280" role="img" aria-label="Left: a Cas9 protein carrying guide RNA pauses to check sites along DNA. Right: mean squared displacement grows more slowly for subdiffusion than for normal diffusion."><polyline points="20,168.9 24,168.9 28,168.2 32,166.8 36,164.9 40,162.5 44,160.0 48,157.5 52,155.1 56,153.2 60,151.8 64,151.1 68,151.1 72,151.8 76,153.2 80,155.2 84,157.5 88,160.0 92,162.6 96,164.9 100,166.8 104,168.2 108,168.9 112,168.9 116,168.2 120,166.8 124,164.8 128,162.5 132,160.0 136,157.4 140,155.1 144,153.2 148,151.8 152,151.1 156,151.1 160,151.8 164,153.2 168,155.2 172,157.5 176,160.0 180,162.6 184,164.9 188,166.8 192,168.2 196,168.9 200,168.9 204,168.2 208,166.8 212,164.8 216,162.5 220,159.9 224,157.4 228,155.1 232,153.2 236,151.8 240,151.1 244,151.1 248,151.8 252,153.2 256,155.2 260,157.5 264,160.1 268,162.6 272,164.9 276,166.8 280,168.2 284,168.9 288,168.9 292,168.2 296,166.8 300,164.8 304,162.5 308,159.9" fill="none" stroke="#bd93f9" stroke-width="2.5"/><polyline points="20,151.1 24,151.1 28,151.8 32,153.2 36,155.1 40,157.5 44,160.0 48,162.5 52,164.9 56,166.8 60,168.2 64,168.9 68,168.9 72,168.2 76,166.8 80,164.8 84,162.5 88,160.0 92,157.4 96,155.1 100,153.2 104,151.8 108,151.1 112,151.1 116,151.8 120,153.2 124,155.2 128,157.5 132,160.0 136,162.6 140,164.9 144,166.8 148,168.2 152,168.9 156,168.9 160,168.2 164,166.8 168,164.8 172,162.5 176,160.0 180,157.4 184,155.1 188,153.2 192,151.8 196,151.1 200,151.1 204,151.8 208,153.2 212,155.2 216,157.5 220,160.1 224,162.6 228,164.9 232,166.8 236,168.2 240,168.9 244,168.9 248,168.2 252,166.8 256,164.8 260,162.5 264,159.9 268,157.4 272,155.1 276,153.2 280,151.8 284,151.1 288,151.1 292,151.8 296,153.2 300,155.2 304,157.5 308,160.1" fill="none" stroke="#ff79c6" stroke-width="2.5"/><circle cx="70" cy="160" r="5" fill="#ffb86c"/><circle cx="140" cy="160" r="5" fill="#ffb86c"/><circle cx="215" cy="160" r="5" fill="#ffb86c"/><ellipse cx="140" cy="128" rx="38" ry="27" fill="#bd93f9"/><path d="M118 130q8 -14 16 0t16 0t16 0" fill="none" stroke="#282a36" stroke-width="3" stroke-linecap="round"/><rect x="270" y="138" width="10" height="44" fill="#50fa7b"/><text x="140" y="86" fill="#f8f8f2" font-size="19" text-anchor="middle">Cas9 + guide RNA</text><text x="143" y="208" fill="#ffb86c" font-size="19" text-anchor="middle">pauses to check</text><text x="275" y="130" fill="#50fa7b" font-size="19" text-anchor="middle">target</text><path d="M380 30V220H620" fill="none" stroke="#44475a" stroke-width="3" stroke-linecap="round"/><path d="M380 220L590 45" fill="none" stroke="#8be9fd" stroke-width="3" stroke-linecap="round"/><path d="M380 220C400 160 470 125 610 110" fill="none" stroke="#ffb86c" stroke-width="3" stroke-linecap="round"/><text x="530" y="50" fill="#8be9fd" font-size="19" text-anchor="end">normal</text><text x="610" y="140" fill="#ffb86c" font-size="19" text-anchor="end">subdiffusive</text><text x="500" y="250" fill="#f8f8f2" font-size="19" text-anchor="middle">time</text><text transform="translate(362 125) rotate(-90)" fill="#f8f8f2" font-size="19" text-anchor="middle">distance covered²</text></svg>
+      <figcaption>When a searcher keeps stopping, its mean squared displacement grows more slowly than in ordinary diffusion. That is subdiffusion. Schematic, not data from the paper.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-label="A bottlebrush polymer: a long backbone with many short side chains."><path d="M40 110L35 95L33 79L35 67L26 50" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="35" cy="95" r="4" fill="#ff79c6"/><circle cx="33" cy="79" r="4" fill="#ff79c6"/><circle cx="35" cy="67" r="4" fill="#ff79c6"/><circle cx="26" cy="50" r="4" fill="#ff79c6"/><path d="M40 110L36 123L45 138L51 153L53 166" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="36" cy="123" r="4" fill="#ff79c6"/><circle cx="45" cy="138" r="4" fill="#ff79c6"/><circle cx="51" cy="153" r="4" fill="#ff79c6"/><circle cx="53" cy="166" r="4" fill="#ff79c6"/><path d="M80 121L82 104L83 88L86 75L91 60" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="82" cy="104" r="4" fill="#ff79c6"/><circle cx="83" cy="88" r="4" fill="#ff79c6"/><circle cx="86" cy="75" r="4" fill="#ff79c6"/><circle cx="91" cy="60" r="4" fill="#ff79c6"/><path d="M80 121L76 134L83 148L87 166L91 183" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="76" cy="134" r="4" fill="#ff79c6"/><circle cx="83" cy="148" r="4" fill="#ff79c6"/><circle cx="87" cy="166" r="4" fill="#ff79c6"/><circle cx="91" cy="183" r="4" fill="#ff79c6"/><path d="M120 131L118 114L117 96L124 84L117 70" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="118" cy="114" r="4" fill="#ff79c6"/><circle cx="117" cy="96" r="4" fill="#ff79c6"/><circle cx="124" cy="84" r="4" fill="#ff79c6"/><circle cx="117" cy="70" r="4" fill="#ff79c6"/><path d="M120 131L128 145L131 159L131 173L128 189" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="128" cy="145" r="4" fill="#ff79c6"/><circle cx="131" cy="159" r="4" fill="#ff79c6"/><circle cx="131" cy="173" r="4" fill="#ff79c6"/><circle cx="128" cy="189" r="4" fill="#ff79c6"/><path d="M160 135L162 118L165 100L171 82L174 70" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="162" cy="118" r="4" fill="#ff79c6"/><circle cx="165" cy="100" r="4" fill="#ff79c6"/><circle cx="171" cy="82" r="4" fill="#ff79c6"/><circle cx="174" cy="70" r="4" fill="#ff79c6"/><path d="M160 135L166 153L174 169L178 182L184 197" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="166" cy="153" r="4" fill="#ff79c6"/><circle cx="174" cy="169" r="4" fill="#ff79c6"/><circle cx="178" cy="182" r="4" fill="#ff79c6"/><circle cx="184" cy="197" r="4" fill="#ff79c6"/><path d="M200 135L196 123L203 105L195 88L193 75" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="196" cy="123" r="4" fill="#ff79c6"/><circle cx="203" cy="105" r="4" fill="#ff79c6"/><circle cx="195" cy="88" r="4" fill="#ff79c6"/><circle cx="193" cy="75" r="4" fill="#ff79c6"/><path d="M200 135L196 152L203 164L205 176L209 190" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="196" cy="152" r="4" fill="#ff79c6"/><circle cx="203" cy="164" r="4" fill="#ff79c6"/><circle cx="205" cy="176" r="4" fill="#ff79c6"/><circle cx="209" cy="190" r="4" fill="#ff79c6"/><path d="M240 130L247 112L247 94L244 82L245 69" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="247" cy="112" r="4" fill="#ff79c6"/><circle cx="247" cy="94" r="4" fill="#ff79c6"/><circle cx="244" cy="82" r="4" fill="#ff79c6"/><circle cx="245" cy="69" r="4" fill="#ff79c6"/><path d="M240 130L235 144L237 157L228 174L225 192" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="235" cy="144" r="4" fill="#ff79c6"/><circle cx="237" cy="157" r="4" fill="#ff79c6"/><circle cx="228" cy="174" r="4" fill="#ff79c6"/><circle cx="225" cy="192" r="4" fill="#ff79c6"/><path d="M280 120L287 106L286 91L289 76L290 60" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="287" cy="106" r="4" fill="#ff79c6"/><circle cx="286" cy="91" r="4" fill="#ff79c6"/><circle cx="289" cy="76" r="4" fill="#ff79c6"/><circle cx="290" cy="60" r="4" fill="#ff79c6"/><path d="M280 120L288 136L287 152L282 166L291 181" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="288" cy="136" r="4" fill="#ff79c6"/><circle cx="287" cy="152" r="4" fill="#ff79c6"/><circle cx="282" cy="166" r="4" fill="#ff79c6"/><circle cx="291" cy="181" r="4" fill="#ff79c6"/><path d="M320 109L321 97L319 81L311 66L313 53" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="321" cy="97" r="4" fill="#ff79c6"/><circle cx="319" cy="81" r="4" fill="#ff79c6"/><circle cx="311" cy="66" r="4" fill="#ff79c6"/><circle cx="313" cy="53" r="4" fill="#ff79c6"/><path d="M320 109L322 124L326 138L329 154L321 167" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="322" cy="124" r="4" fill="#ff79c6"/><circle cx="326" cy="138" r="4" fill="#ff79c6"/><circle cx="329" cy="154" r="4" fill="#ff79c6"/><circle cx="321" cy="167" r="4" fill="#ff79c6"/><path d="M360 98L363 80L359 65L360 51L358 37" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="363" cy="80" r="4" fill="#ff79c6"/><circle cx="359" cy="65" r="4" fill="#ff79c6"/><circle cx="360" cy="51" r="4" fill="#ff79c6"/><circle cx="358" cy="37" r="4" fill="#ff79c6"/><path d="M360 98L358 113L354 127L359 140L360 156" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="358" cy="113" r="4" fill="#ff79c6"/><circle cx="354" cy="127" r="4" fill="#ff79c6"/><circle cx="359" cy="140" r="4" fill="#ff79c6"/><circle cx="360" cy="156" r="4" fill="#ff79c6"/><path d="M400 89L397 76L402 62L396 47L400 35" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="397" cy="76" r="4" fill="#ff79c6"/><circle cx="402" cy="62" r="4" fill="#ff79c6"/><circle cx="396" cy="47" r="4" fill="#ff79c6"/><circle cx="400" cy="35" r="4" fill="#ff79c6"/><path d="M400 89L397 103L403 117L409 131L406 146" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="397" cy="103" r="4" fill="#ff79c6"/><circle cx="403" cy="117" r="4" fill="#ff79c6"/><circle cx="409" cy="131" r="4" fill="#ff79c6"/><circle cx="406" cy="146" r="4" fill="#ff79c6"/><path d="M440 84L447 70L442 57L443 44L448 27" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="447" cy="70" r="4" fill="#ff79c6"/><circle cx="442" cy="57" r="4" fill="#ff79c6"/><circle cx="443" cy="44" r="4" fill="#ff79c6"/><circle cx="448" cy="27" r="4" fill="#ff79c6"/><path d="M440 84L434 98L440 114L445 128L439 142" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="434" cy="98" r="4" fill="#ff79c6"/><circle cx="440" cy="114" r="4" fill="#ff79c6"/><circle cx="445" cy="128" r="4" fill="#ff79c6"/><circle cx="439" cy="142" r="4" fill="#ff79c6"/><path d="M480 85L485 71L483 57L481 42L489 30" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="485" cy="71" r="4" fill="#ff79c6"/><circle cx="483" cy="57" r="4" fill="#ff79c6"/><circle cx="481" cy="42" r="4" fill="#ff79c6"/><circle cx="489" cy="30" r="4" fill="#ff79c6"/><path d="M480 85L471 103L478 121L477 138L484 152" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="471" cy="103" r="4" fill="#ff79c6"/><circle cx="478" cy="121" r="4" fill="#ff79c6"/><circle cx="477" cy="138" r="4" fill="#ff79c6"/><circle cx="484" cy="152" r="4" fill="#ff79c6"/><path d="M520 91L524 74L527 59L524 45L519 32" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="524" cy="74" r="4" fill="#ff79c6"/><circle cx="527" cy="59" r="4" fill="#ff79c6"/><circle cx="524" cy="45" r="4" fill="#ff79c6"/><circle cx="519" cy="32" r="4" fill="#ff79c6"/><path d="M520 91L522 105L527 117L534 133L542 150" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="522" cy="105" r="4" fill="#ff79c6"/><circle cx="527" cy="117" r="4" fill="#ff79c6"/><circle cx="534" cy="133" r="4" fill="#ff79c6"/><circle cx="542" cy="150" r="4" fill="#ff79c6"/><path d="M560 100L567 85L558 69L553 55L555 40" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="567" cy="85" r="4" fill="#ff79c6"/><circle cx="558" cy="69" r="4" fill="#ff79c6"/><circle cx="553" cy="55" r="4" fill="#ff79c6"/><circle cx="555" cy="40" r="4" fill="#ff79c6"/><path d="M560 100L558 118L560 132L556 149L556 166" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="558" cy="118" r="4" fill="#ff79c6"/><circle cx="560" cy="132" r="4" fill="#ff79c6"/><circle cx="556" cy="149" r="4" fill="#ff79c6"/><circle cx="556" cy="166" r="4" fill="#ff79c6"/><path d="M600 112L597 99L598 82L592 65L600 48" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="597" cy="99" r="4" fill="#ff79c6"/><circle cx="598" cy="82" r="4" fill="#ff79c6"/><circle cx="592" cy="65" r="4" fill="#ff79c6"/><circle cx="600" cy="48" r="4" fill="#ff79c6"/><path d="M600 112L606 124L608 141L600 155L596 170" fill="none" stroke="#ff79c6" stroke-width="2" stroke-linecap="round"/><circle cx="606" cy="124" r="4" fill="#ff79c6"/><circle cx="608" cy="141" r="4" fill="#ff79c6"/><circle cx="600" cy="155" r="4" fill="#ff79c6"/><circle cx="596" cy="170" r="4" fill="#ff79c6"/><path d="M40 110L80 121L120 131L160 135L200 135L240 130L280 120L320 109L360 98L400 89L440 84L480 85L520 91L560 100L600 112" fill="none" stroke="#bd93f9" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="110" r="9" fill="#bd93f9"/><circle cx="80" cy="121" r="9" fill="#bd93f9"/><circle cx="120" cy="131" r="9" fill="#bd93f9"/><circle cx="160" cy="135" r="9" fill="#bd93f9"/><circle cx="200" cy="135" r="9" fill="#bd93f9"/><circle cx="240" cy="130" r="9" fill="#bd93f9"/><circle cx="280" cy="120" r="9" fill="#bd93f9"/><circle cx="320" cy="109" r="9" fill="#bd93f9"/><circle cx="360" cy="98" r="9" fill="#bd93f9"/><circle cx="400" cy="89" r="9" fill="#bd93f9"/><circle cx="440" cy="84" r="9" fill="#bd93f9"/><circle cx="480" cy="85" r="9" fill="#bd93f9"/><circle cx="520" cy="91" r="9" fill="#bd93f9"/><circle cx="560" cy="100" r="9" fill="#bd93f9"/><circle cx="600" cy="112" r="9" fill="#bd93f9"/></svg>
+      <figcaption>A coarse-grained bottlebrush polymer: beads form a long backbone with many short side chains. These were the subject of my simulation posters.</figcaption>
+    </figure>
+    <h3>Talks and posters</h3>
+    <ul>
+      <li>Probing microphase-separated morphologies of bottlebrush polymers under poor solvent conditions. Poster, CompFlu, IIT Kharagpur, 2022.</li>
+      <li>Theoretical insights into the genome interrogation by CRISPR-Cas9. Talk, Research Scholars' Day, IIT Palakkad, 2020 (best oral presentation).</li>
+      <li>Rupture dynamics of adsorbed bottlebrush polymers. Poster, CompFlu, IISER Bhopal, 2019.</li>
+      <li>Stochastic target searching strategy in biophysical systems. Poster, Research Scholars' Day, IIT Palakkad, 2019.</li>
+      <li>Structural variations of bottlebrush polymers via persistence length measurements. Poster, Research Scholars' Day, IIT Palakkad, 2018 (best poster presentation).</li>
+    </ul>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>At Amrita School of Computing I teach Mathematics for Intelligent Systems 3, with Python labs. I have also taught quantum algorithm implementation with IBM Qiskit in Mathematics for Intelligent Systems 4, and co-led hands-on sessions at the Amrita QuantumLeap Bootcamp 2026.</p>
+    <p>Earlier I was a teaching assistant at IIT Palakkad (2017–2022) and a guest lecturer in physics at St. Aloysius College, Thrissur (2016–2017) and MPMMSN Trusts College, Shoranur (2013–2016).</p>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+    <ul>
+      <li>Senior Research Associate, AmritaCREATE, Amrita Vishwa Vidyapeetham (present)</li>
+      <li>Postdoctoral Researcher, IIT Madras (2024–2025)</li>
+      <li>PhD in Physics, IIT Palakkad (2017–2024). Thesis: <em>Diffusive Framework Involving First Passage Time Analysis to Gain Insights into Various Biophysical Systems</em>, supervised by Dr. Debarati Chatterjee.</li>
+      <li>MSc in Physics, Sri Vyasa NSS College, University of Calicut (2010–2012)</li>
+      <li>BSc in Physics, St. Thomas College, University of Calicut (2007–2010)</li>
+    </ul>
+    <h3>Tools I use</h3>
+    <p>Python, Julia and Bash; NumPy, SciPy and Matplotlib; Qiskit; LAMMPS, VMD and OVITO; gnuplot, awk and LaTeX.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <article class="project">
+      <h3><a href="https://github.com/diljitht/dracula_cursor_theme">Dracula cursor theme</a></h3>
+      <img src="preview.svg" width="656" height="176" alt="Sixteen mouse cursors in Dracula purple, red and green">
+      <p>A mouse cursor set for hyprcursor and Xcursor, built from SVG sources with a Python script. It is adapted from <a href="https://github.com/rtgiskard/bibata_cursor">rtgiskard's Bibata fork</a>, which builds on <a href="https://github.com/ful1e5/Bibata_Cursor">Bibata Cursor</a>.</p>
+    <figure>
+      <svg viewBox="0 0 640 170" role="img" aria-label="Build pipeline: SVG sources are recoloured, then packed as hyprcursor, or rendered to PNG and packed as Xcursor."><rect x="5" y="60" width="130" height="46" rx="6" fill="none" stroke="#8be9fd" stroke-width="2"/><text x="70.0" y="90" fill="#f8f8f2" font-size="19" text-anchor="middle">SVG sources</text><rect x="175" y="60" width="130" height="46" rx="6" fill="none" stroke="#ff79c6" stroke-width="2"/><text x="240.0" y="90" fill="#f8f8f2" font-size="19" text-anchor="middle">recolour</text><path d="M140 83H162" fill="none" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 -6L-12 6Z" fill="#f8f8f2" transform="translate(172 83) rotate(0)"/><path d="M310 75L425 40" fill="none" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 -6L-12 6Z" fill="#f8f8f2" transform="translate(436 37) rotate(-17)"/><rect x="440" y="12" width="190" height="46" rx="6" fill="none" stroke="#bd93f9" stroke-width="2"/><text x="535.0" y="42" fill="#f8f8f2" font-size="19" text-anchor="middle">hyprcursor</text><path d="M310 92L332 110" fill="none" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 -6L-12 6Z" fill="#f8f8f2" transform="translate(342 118) rotate(38)"/><rect x="345" y="112" width="90" height="46" rx="6" fill="none" stroke="#ffb86c" stroke-width="2"/><text x="390.0" y="142" fill="#f8f8f2" font-size="19" text-anchor="middle">PNG</text><path d="M440 135H462" fill="none" stroke="#f8f8f2" stroke-width="3" stroke-linecap="round"/><path d="M0 0L-12 -6L-12 6Z" fill="#f8f8f2" transform="translate(472 135) rotate(0)"/><rect x="475" y="112" width="155" height="46" rx="6" fill="none" stroke="#50fa7b" stroke-width="2"/><text x="552.5" y="142" fill="#f8f8f2" font-size="19" text-anchor="middle">Xcursor</text></svg>
+      <figcaption>How the theme is built: hyprcursor keeps the vectors, while Xcursor needs PNG images at fixed sizes.</figcaption>
+    </figure>
+    </article>
+  </section>
+
+  <section id="tinkering">
+    <h2>Tinkering</h2>
+    <p>I have a soft spot for Linux and open-source software. I love tinkering with computers, whether that's tweaking my setup, customising my desktop or taking something apart to see how it works. I'm always up for learning something new and sharing what I build.</p>
+    <p>I've spent three hours automating a five-second task, and I'd do it again.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  My computer is both broken and not broken until I reboot and observe it.
+</footer>
+
+<script>
+(() => {
+  const canvas = document.getElementById('search');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('slide');
+  const status = document.getElementById('status');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const STEP = 0.006;   // slide length per frame, as a fraction of the strand
+  const HOP = 24;       // frames spent off the DNA during a jump
+  let width, height, target, pos, hop, slides, jumps, found, frame = 0;
+
+  const strandY = (x, phase = 0) => height * 0.62 + Math.sin(x * 46 + phase) * 16;
+  const toX = (u) => 12 + u * (width - 24);
+
+  function resize() {
+    const ratio = devicePixelRatio || 1;
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    draw();
+  }
+
+  function dot(x, y, radius, colour) {
+    ctx.fillStyle = colour;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 2;
+
+    ctx.strokeStyle = '#44475a';
+    ctx.beginPath();
+    for (let px = 12; px <= width - 12; px += 9) {
+      const x = px / width;
+      ctx.moveTo(px, strandY(x));
+      ctx.lineTo(px, strandY(x, Math.PI));
+    }
+    ctx.stroke();
+
+    for (const [phase, colour] of [[0, '#bd93f9'], [Math.PI, '#ff79c6']]) {
+      ctx.strokeStyle = colour;
+      ctx.beginPath();
+      for (let px = 12; px <= width - 12; px += 3) ctx.lineTo(px, strandY(px / width, phase));
+      ctx.stroke();
+    }
+
+    const tx = toX(target);
+    ctx.fillStyle = '#50fa7b';
+    ctx.fillRect(tx - 4, height * 0.62 - 26, 8, 52);
+
+    let x = toX(pos);
+    let y = height * 0.62 - 22;
+    if (hop) {
+      const t = hop.t / HOP;
+      x = toX(hop.from + (hop.to - hop.from) * t);
+      y -= Math.sin(Math.PI * t) * height * 0.38;
+    }
+    dot(x, y, 10, found ? '#50fa7b' : '#f8f8f2');
+  }
+
+  function tick() {
+    if (hop) {
+      if (++hop.t >= HOP) { pos = hop.to; hop = null; }
+    } else {
+      pos += Math.random() < 0.5 ? -STEP : STEP;
+      pos = Math.min(1, Math.max(0, pos));
+      slides++;
+      if (Math.abs(pos - target) < 0.012) found = true;
+      else if (Math.random() < 1 / slider.value) {
+        hop = { from: pos, to: Math.random(), t: 0 };
+        jumps++;
+      }
+    }
+    draw();
+    const count = `${slides} sliding steps and ${jumps} ${jumps === 1 ? 'jump' : 'jumps'}`;
+    status.textContent = found ? `Target found after ${count}.` : `Searching: ${count}.`;
+    if (!found) frame = requestAnimationFrame(tick);
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    target = 0.1 + Math.random() * 0.8;
+    pos = Math.random();
+    hop = null;
+    slides = jumps = 0;
+    found = false;
+    status.textContent = '';
+  }
+
+  document.getElementById('again').addEventListener('click', () => { reset(); tick(); });
+  addEventListener('resize', resize);
+  reset();
+  resize();
+  if (!still.matches) tick();
+})();
+</script>
+</body>
+</html>
