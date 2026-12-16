@@ -73,9 +73,8 @@
 
   section { padding-top: 4.5rem; }
   .aside { font-style: italic; text-align: center; }
-  .tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 2.5rem; }
+  .tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); grid-auto-rows: 1fr; gap: 1rem; margin: 1.5rem 0 2.5rem; }
   .tiles li { margin: 0; }
-  .tiles li:last-child { grid-column: 1 / -1; }
   .tiles a { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-decoration: none; }
   .tiles a:hover { border-color: var(--pink); }
   .tiles h3 { margin: 0 0 0.4rem; font: 500 1rem var(--mono); color: var(--purple); }
@@ -119,6 +118,7 @@
     <a href="#teaching">Teaching</a>
     <a href="#background">Educational Background</a>
     <a href="#projects">Hobby Projects</a>
+    <a href="qclearn/">QCLearn</a>
     <a href="https://github.com/diljitht">GitHub</a>
     <a href="https://orcid.org/0000-0001-5963-4049">ORCID</a>
   </nav>
@@ -220,7 +220,7 @@
     <p>I have a soft spot for Linux and open-source software. I love tinkering with computers, whether that's tweaking my setup, customising my desktop or taking something apart to see how it works. I'm always up for learning something new and sharing what I build.</p>
     <p class="aside">My computer is both broken and not broken until I reboot and observe it.</p>
     <ul class="tiles">
-      <li><a href="https://github.com/diljitht/diljitht.github.io/tree/main/qclearn"><h3>QCLearn</h3></a></li>
+      <li><a href="https://github.com/diljitht/diljitht.github.io/tree/main/qclearn"><h3>QCLearn</h3><p>A beginner's introduction to quantum computing that runs in the browser: build circuits, watch the state change and follow short lessons.</p><span>JavaScript</span></a></li>
       <li><a href="https://github.com/diljitht/pw-equalizer"><h3>pw-equalizer</h3><p>A simple 15-band equalizer for PipeWire, with window, terminal and tray interfaces.</p><span>C++</span></a></li>
       <li><a href="https://github.com/diljitht/gBar"><h3>gBar</h3><p>A blazingly fast status bar written with GTK.</p><span>C++</span></a></li>
       <li><a href="https://github.com/diljitht/dracula_cursor_theme"><h3>dracula_cursor_theme</h3><p>A Dracula-coloured cursor theme for hyprcursor and Xcursor.</p><span>Python &middot; fork</span></a></li>
