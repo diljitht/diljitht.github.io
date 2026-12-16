@@ -1,6 +1,6 @@
 # diljitht.github.io
 
-Personal website of Dr. Diljith T: research, teaching, projects and tinkering.
+Personal website of Dr. Diljith T: research, teaching and hobby projects.
 
 **Live site:** <https://diljitht.github.io/>
 

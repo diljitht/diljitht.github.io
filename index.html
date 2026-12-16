@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://diljitht.github.io/card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dr. Diljith T, physicist by education, tinkerer by compulsion">
+<meta property="og:image:alt" content="Dr. Diljith T, a curious mind">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,16 @@
   figcaption { font-size: 1.05rem; }
 
   section { padding-top: 4.5rem; }
+  .tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 2.5rem; }
+  .tiles li { margin: 0; }
+  .tiles a { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-decoration: none; }
+  .tiles a:hover { border-color: var(--pink); }
+  .tiles h3 { margin: 0 0 0.4rem; font: 500 1rem var(--mono); color: var(--purple); }
+  .tiles p { font-size: 1rem; line-height: 1.5; margin: 0 0 0.75rem; text-align: left; }
+  .tiles span { margin-top: auto; font: 0.8rem var(--mono); color: var(--green); }
+  blockquote { margin: 0; text-align: center; }
+  blockquote cite { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--purple); }
+  blockquote cite::before { content: "\2014\00a0"; }
   .paper { margin: 1.5rem 0; }
   ul { padding-left: 1.2rem; }
   li { margin-bottom: 0.5rem; }
@@ -97,7 +107,7 @@
   <div class="intro">
     <div>
       <h1>Dr. Diljith T</h1>
-      <p class="lede">Physicist by education, tinkerer by compulsion.</p>
+      <p class="lede">A curious mind.</p>
     </div>
     <img class="portrait" src="photo.jpg" width="180" height="180" alt="Portrait of Dr. Diljith T">
   </div>
@@ -105,9 +115,8 @@
   <nav aria-label="Sections and profiles">
     <a href="#research">Research</a>
     <a href="#teaching">Teaching</a>
-    <a href="#background">Background</a>
-    <a href="#projects">Projects</a>
-    <a href="#tinkering">Tinkering</a>
+    <a href="#background">Educational Background</a>
+    <a href="#projects">Hobby Projects</a>
     <a href="https://github.com/diljitht">GitHub</a>
     <a href="https://orcid.org/0000-0001-5963-4049">ORCID</a>
   </nav>
@@ -189,7 +198,7 @@
   </section>
 
   <section id="background">
-    <h2>Background</h2>
+    <h2>Educational Background</h2>
     <ul>
       <li>Senior Research Associate, AmritaCREATE, Amrita Vishwa Vidyapeetham (present)</li>
       <li>Postdoctoral Researcher, IIT Madras (2024–2025)</li>
@@ -202,7 +211,18 @@
   </section>
 
   <section id="projects">
-    <h2>Projects</h2>
+    <h2>Hobby Projects</h2>
+    <p>I have a soft spot for Linux and open-source software. I love tinkering with computers, whether that's tweaking my setup, customising my desktop or taking something apart to see how it works. I'm always up for learning something new and sharing what I build.</p>
+    <p>I've spent three hours automating a five-second task, and I'd do it again.</p>
+    <p>My computer is both broken and not broken until I reboot and observe it.</p>
+    <ul class="tiles">
+      <li><a href="https://github.com/diljitht/pw-equalizer"><h3>pw-equalizer</h3><p>A simple 15-band equalizer for PipeWire, with window, terminal and tray interfaces.</p><span>C++</span></a></li>
+      <li><a href="https://github.com/diljitht/gBar"><h3>gBar</h3><p>A blazingly fast status bar written with GTK.</p><span>C++</span></a></li>
+      <li><a href="https://github.com/diljitht/dracula_cursor_theme"><h3>dracula_cursor_theme</h3><p>A Dracula-coloured cursor theme for hyprcursor and Xcursor.</p><span>Python &middot; fork</span></a></li>
+      <li><a href="https://github.com/diljitht/zathura"><h3>zathura</h3><p>A highly customisable, keyboard-driven document viewer.</p><span>C &middot; fork</span></a></li>
+      <li><a href="https://github.com/diljitht/zathura-pdf-mupdf"><h3>zathura-pdf-mupdf</h3><p>PDF support for zathura through the MuPDF backend.</p><span>C &middot; fork</span></a></li>
+      <li><a href="https://github.com/diljitht/diljitht.github.io"><h3>diljitht.github.io</h3><p>This website: my research, teaching and tinkering.</p><span>HTML</span></a></li>
+    </ul>
     <article class="project">
       <h3><a href="https://github.com/diljitht/dracula_cursor_theme">Dracula cursor theme</a></h3>
       <img src="preview.svg" width="656" height="176" alt="Sixteen mouse cursors in Dracula purple, red and green">
@@ -217,16 +237,10 @@
       <p>A beginner's introduction to quantum computing that runs in the browser. Drag gates onto wires, run the circuit and watch the state change as a sum of basis states and on a Q-sphere, or follow nine short lessons with the maths and a live figure for each. The simulator is a small dependency-free JavaScript library that matches Qiskit's results.</p>
     </article>
   </section>
-
-  <section id="tinkering">
-    <h2>Tinkering</h2>
-    <p>I have a soft spot for Linux and open-source software. I love tinkering with computers, whether that's tweaking my setup, customising my desktop or taking something apart to see how it works. I'm always up for learning something new and sharing what I build.</p>
-    <p>I've spent three hours automating a five-second task, and I'd do it again.</p>
-  </section>
 </main>
 
 <footer class="wrap">
-  My computer is both broken and not broken until I reboot and observe it.
+  <blockquote>One often meets his destiny on the road he takes to avoid it.<cite>Master Oogway</cite></blockquote>
 </footer>
 
 <script id="search-script">
