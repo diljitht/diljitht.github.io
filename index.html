@@ -72,8 +72,10 @@
   figcaption { font-size: 1.05rem; }
 
   section { padding-top: 4.5rem; }
+  .aside { font-style: italic; text-align: center; }
   .tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 2.5rem; }
   .tiles li { margin: 0; }
+  .tiles li:last-child { grid-column: 1 / -1; }
   .tiles a { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; color: var(--text); text-decoration: none; }
   .tiles a:hover { border-color: var(--pink); }
   .tiles h3 { margin: 0 0 0.4rem; font: 500 1rem var(--mono); color: var(--purple); }
@@ -88,6 +90,7 @@
   section h3 { margin-top: 2rem; }
   .paper p { margin: 0; }
   @media (max-width: 600px) {
+    p, figcaption, li { text-align: left; hyphens: none; }
     figure svg text { font-size: 26px; }
     figure svg g.m { transform: scale(1.3); }
   }
@@ -212,8 +215,7 @@
   <section id="projects">
     <h2>Hobby Projects</h2>
     <p>I have a soft spot for Linux and open-source software. I love tinkering with computers, whether that's tweaking my setup, customising my desktop or taking something apart to see how it works. I'm always up for learning something new and sharing what I build.</p>
-    <p>I've spent three hours automating a five-second task, and I'd do it again.</p>
-    <p>My computer is both broken and not broken until I reboot and observe it.</p>
+    <p class="aside">My computer is both broken and not broken until I reboot and observe it.</p>
     <ul class="tiles">
       <li><a href="qclearn/"><h3>QCLearn</h3><p>A beginner's introduction to quantum computing that runs in the browser: build circuits, watch the state change and follow short lessons.</p><span>JavaScript</span></a></li>
       <li><a href="https://github.com/diljitht/pw-equalizer"><h3>pw-equalizer</h3><p>A simple 15-band equalizer for PipeWire, with window, terminal and tray interfaces.</p><span>C++</span></a></li>
