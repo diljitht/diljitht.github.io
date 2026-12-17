@@ -1,0 +1,332 @@
+:root {
+  color-scheme: light dark;
+  /* The same Dracula palette as the author's home page: purple, pink and green on #282a36. */
+  --paper: light-dark(#f4f1fb, #282a36);
+  --panel: light-dark(#ffffff, #21222c);
+  --ink: light-dark(#282a36, #f8f8f2);
+  --quiet: light-dark(#5b5f7a, #a9b1d6);
+  --grid: light-dark(#d9d4ec, #44475a);
+  --wire: light-dark(#282a36, #f8f8f2);
+  --accent: light-dark(#7b4fd0, #bd93f9);
+  --pink: #ff79c6;
+  --ruby: #ff5555;
+  --leaf: #50fa7b;
+  --cyan: #8be9fd;
+  --violet: #bd93f9;
+  --mix: var(--violet);
+  --flip: var(--ruby);
+  --phase: var(--leaf);
+  --turn: var(--cyan);
+  --link: var(--pink);
+  --read: #6272a4;
+  --on-gate: #282a36;
+  --mono: 'Fira Code', ui-monospace, Consolas, monospace;
+  --serif: 'STIX Two Text', Georgia, serif;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--paper); color: var(--ink); }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--panel); border: 1px solid var(--grid); border-radius: 5px; padding: 2px 9px; height: 26px; white-space: nowrap; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button:disabled { cursor: default; opacity: 0.45; }
+input, select { background: var(--paper); border: 1px solid var(--grid); border-radius: 5px; padding: 2px 6px; height: 26px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+h2 { margin: 0 0 6px; font-size: 13.5px; }
+.grow { flex: 1; }
+.primary { background: var(--leaf); border-color: var(--leaf); color: var(--on-gate); font-weight: 700; padding-inline: 14px; }
+.primary:hover:not(:disabled) { border-color: var(--pink); }
+
+/* One screen: top bar, workspace, footer. */
+.app { display: grid; grid-template-rows: 38px minmax(0, 1fr) 22px; grid-template-columns: minmax(0, 1fr); height: 100dvh; }
+.topbar { display: flex; align-items: center; gap: 8px; padding: 0 10px; background: var(--panel); border-bottom: 1px solid var(--grid); min-width: 0; overflow: hidden; }
+.topbar h1 { display: flex; align-items: center; margin: 0 12px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+.topbar h1 i { width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; background: conic-gradient(var(--ruby), var(--leaf), var(--cyan), var(--violet), var(--ruby)); }
+.topbar p { margin: 0; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.group { display: flex; gap: 4px; align-items: center; }
+footer { display: flex; align-items: center; padding: 0 12px; color: var(--quiet); font-size: 11.5px; border-top: 1px solid var(--grid); background: var(--panel); overflow: hidden; white-space: nowrap; }
+
+/* Panels sit in rows and columns with draggable bars between them. */
+/* Gates | bar | Circuit | bar | Gate and Python; the bars and the rows below the circuit are placed from App.tsx. */
+.workspace { display: grid; min-height: 0; min-width: 0; padding: 6px; overflow: hidden; }
+.side { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+.side > .panel { min-height: 0; }
+.lower { display: flex; min-width: 0; min-height: 0; overflow: hidden; }
+.panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); border: 1px solid var(--grid); border-radius: 8px; overflow: hidden; }
+.gates-panel { min-width: 84px; }
+.circuit-panel { min-width: 300px; flex: 1 1 0; }
+.state-panel-box { min-width: 250px; }
+.results-panel { min-width: 200px; }
+.tools-panel { min-width: 250px; }
+.panel > header { display: flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 4px 0 10px; border-bottom: 1px solid var(--grid); cursor: default; user-select: none; overflow: hidden; }
+.panel > header h2 { margin: 0; flex: 1; font-size: 12px; white-space: nowrap; }
+.panel-actions { display: flex; gap: 4px; align-items: center; flex: none; }
+.panel-actions button { height: 22px; padding: 0 8px; font-size: 12.5px; }
+.panel-actions .icon { width: 22px; padding: 0; border: 0; background: none; color: var(--quiet); }
+.panel-actions .icon:hover { background: var(--grid); color: var(--ink); }
+.panel-actions .shots { display: flex; align-items: center; gap: 4px; color: var(--quiet); }
+.panel-actions .shots input { width: 64px; height: 22px; }
+.panel-body { flex: 1; min-width: 0; min-height: 0; overflow: hidden; padding: 8px 10px; position: relative; }
+.panel-body.scroll { overflow: auto; }
+.circuit-panel .panel-body { padding: 8px 10px 0; }
+.panel.float { position: fixed; z-index: 20; resize: both; min-width: 200px; min-height: 120px; border-color: var(--ink); box-shadow: 0 12px 36px rgb(10 14 40 / 28%); }
+.panel.float > header { cursor: move; }
+.split { flex: none; position: relative; z-index: 3; touch-action: none; min-width: 0; min-height: 0; }
+.split.v { width: 6px; cursor: col-resize; }
+.split.h { height: 6px; cursor: row-resize; }
+.split::after { content: ''; position: absolute; inset: 2px; border-radius: 2px; }
+.split:hover::after, .split:focus-visible::after { background: var(--accent); opacity: 0.6; }
+
+/* Gates: tiles keep their size; extra width makes extra columns. */
+.palette p { margin: 0 0 8px; color: var(--quiet); font-size: 12px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 10px 14px; justify-content: center; margin-bottom: 10px; }
+.family-mix { --gate: var(--mix); }
+.family-flip { --gate: var(--flip); }
+.family-phase { --gate: var(--phase); }
+.family-turn { --gate: var(--turn); }
+.family-link { --gate: var(--link); }
+.family-read { --gate: #4a5787; --on-gate: #f8f8f2; }
+.chip { position: relative; display: grid; place-items: center; width: 44px; min-width: 44px; height: 32px; padding: 0; border: 0; border-radius: 5px; background: var(--gate); color: var(--on-gate); font-size: 12px; font-weight: 700; touch-action: none; cursor: grab; }
+.chip[aria-pressed='true'] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.chip-ports { position: absolute; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: space-evenly; pointer-events: none; }
+.chip-ports.in { left: -7px; }
+.chip-ports.out { right: -7px; }
+.chip-ports .port { display: block; width: 6px; height: 2px; border-radius: 2px; background: var(--ink); }
+
+/* Circuit */
+.sheet { display: flex; align-items: flex-start; }
+.wire-names { flex: none; }
+.wire-name { display: flex; align-items: center; gap: 8px; padding-right: 4px; }
+.wire-name button { border: 0; padding: 0 5px; color: var(--quiet); background: none; height: auto; }
+.ket { color: var(--quiet); }
+.add-wire { display: none; }
+.scroller { overflow-x: auto; flex: 1; }
+.grid { position: relative; }
+.ruler { position: relative; }
+.ruler .gap { position: absolute; top: 0; width: 18px; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; opacity: 0.4; }
+.ruler .gap:hover, .ruler .gap:focus-visible { opacity: 1; }
+.ruler .gap::before { content: ''; position: absolute; left: 8px; top: 3px; width: 2px; height: 14px; background: var(--quiet); }
+.ruler .gap.active { opacity: 1; cursor: ew-resize; touch-action: none; }
+.ruler .gap.active::before { width: 4px; left: 7px; height: 16px; border-radius: 2px; background: var(--accent); }
+.probe-line { position: absolute; top: 0; width: 2px; background: var(--accent); opacity: 0.7; pointer-events: none; z-index: 2; }
+.line { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--wire); }
+.cell, .node { position: absolute; width: 56px; height: 56px; }
+.cell { border: 0; background: none; padding: 0; border-radius: 8px; height: 56px; }
+.cell:hover, .cell.hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.link-line { position: absolute; width: 3px; background: var(--gate); pointer-events: none; }
+/* A classical wire and what a measure sends down to it are drawn as double lines. */
+.line.classical { height: 5px; margin-top: -2px; background: none; border-top: 1.5px solid var(--wire); border-bottom: 1.5px solid var(--wire); box-sizing: border-box; opacity: 0.8; }
+.link-line.classical { width: 5px; background: none; border-left: 1.5px solid var(--read); border-right: 1.5px solid var(--read); box-sizing: border-box; }
+.arrow-head { position: absolute; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--read); pointer-events: none; }
+.wire-name.classical { color: var(--quiet); font-size: 12px; }
+.wire-name.classical.absent span { opacity: 0.45; }
+.wire-name button { min-width: 20px; }
+.wire-name button[aria-label^='Add'] { color: var(--accent); font-weight: 700; }
+.node { display: grid; place-items: center; border: 0; background: none; padding: 0; height: 56px; touch-action: none; cursor: grab; }
+.node span { display: grid; place-items: center; min-width: 40px; height: 40px; max-width: 56px; border-radius: 7px; background: var(--gate); color: var(--on-gate); font-weight: 700; }
+.node span.long { font-size: 11px; line-height: 1.1; text-align: center; padding: 0 2px; overflow: hidden; }
+.node.dot span { min-width: 14px; height: 14px; border-radius: 50%; }
+.node.plus span { position: relative; box-sizing: border-box; min-width: 32px; width: 32px; height: 32px; border-radius: 50%; background: none; border: 2.5px solid var(--gate); font-size: 0; }
+.node.plus span::before, .node.plus span::after { content: ''; position: absolute; background: var(--gate); }
+.node.plus span::before { left: 50%; top: -2.5px; bottom: -2.5px; width: 2.5px; margin-left: -1.25px; }
+.node.plus span::after { top: 50%; left: -2.5px; right: -2.5px; height: 2.5px; margin-top: -1.25px; }
+.node.cross span { background: var(--paper); color: var(--gate); font-size: 30px; min-width: 24px; height: 24px; }
+/* A barrier is a thin dashed divider through every wire it covers: one dashed segment per wire, which join up. */
+.node.divider { cursor: ew-resize; }
+.node.divider span { min-width: 0; width: 0; height: 56px; border-radius: 0; background: none; border-left: 2px dashed var(--quiet); }
+.node.divider:hover span { border-left-color: var(--ink); }
+.node.divider.selected span { box-shadow: none; border-left-color: var(--accent); filter: drop-shadow(0 0 3px var(--accent)); }
+.node.divider.selected::before { content: ''; position: absolute; top: 0; bottom: 0; left: 21px; width: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); pointer-events: none; }
+/* In the palette the barrier is a plain dashed outline, so it does not read as a gate. */
+.chip.chip-barrier { background: none; border: 1.5px dashed var(--quiet); color: var(--quiet); box-sizing: border-box; }
+.chip.chip-barrier:hover { border-color: var(--ink); color: var(--ink); }
+.node .port { position: absolute; top: 50%; width: 7px; height: 3px; margin-top: -1.5px; border-radius: 2px; background: var(--ink); pointer-events: none; }
+.node .port.in { left: 1px; }
+.node .port.out { right: 1px; }
+.node.dot .port.in { left: 14px; }
+.node.dot .port.out { right: 14px; }
+.node.plus .port.in { left: 7px; }
+.node.plus .port.out { right: 7px; }
+.node.cross .port.in { left: 11px; }
+.node.cross .port.out { right: 11px; }
+.node.selected span { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent); }
+.node.dragging { opacity: 0.35; }
+
+/* State */
+.probe-hint { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--quiet); font-size: 12.5px; }
+.state-panel header { display: flex; justify-content: space-between; align-items: center; gap: 8px; height: auto; border: 0; padding: 0; }
+.state-panel h2 { margin: 0; }
+.state-panel { border-top: 3px solid var(--accent); margin: -8px -10px; padding: 8px 10px; }
+.state-body { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 4px; }
+.state-body > div { flex: 1 1 230px; min-width: 230px; }
+.dirac-math { overflow: hidden; min-height: 2.4em; font-size: 1.25em; }
+.dirac-math svg { max-width: 100%; height: auto; }
+.dirac-text { font: 11.5px ui-monospace, Consolas, monospace; color: var(--quiet); overflow-wrap: anywhere; }
+.qsphere { margin: 0; flex: none; width: 170px; }
+.qsphere svg { width: 170px; height: auto; display: block; }
+.sphere-edge { fill: none; stroke: var(--quiet); stroke-width: 1.5; }
+.sphere-ring { fill: none; stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 3 4; }
+.sphere-label { fill: var(--quiet); font-size: 11px; }
+.qsphere figcaption { display: grid; gap: 6px; font-size: 11.5px; color: var(--quiet); }
+.qsphere label { display: flex; align-items: center; gap: 8px; }
+.phase-key { display: flex; gap: 8px; align-items: center; }
+.wheel { flex: none; width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(from 90deg, hsl(360 75% 48%), hsl(270 75% 48%), hsl(180 75% 48%), hsl(90 75% 48%), hsl(0 75% 48%)); }
+
+/* Results */
+.results h2 { display: none; }
+.results h3 { margin: 10px 0 4px; font-size: 12.5px; }
+.results h3:first-of-type { margin-top: 0; }
+.results p { margin: 0 0 6px; color: var(--quiet); font-size: 12.5px; }
+.results .error { color: light-dark(#b3212f, #ff9aa8); }
+.results table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.results th { text-align: left; font-weight: 600; padding: 2px 10px 2px 0; white-space: nowrap; width: 1%; }
+.results td { padding: 2px 0 2px 10px; white-space: nowrap; width: 1%; text-align: right; }
+.results td.bar-cell { width: auto; text-align: left; }
+.bar { height: 11px; background: var(--ink); border-radius: 2px; min-width: 1px; }
+
+/* Tools */
+.tools-panel .panel-body { padding: 0; display: flex; flex-direction: column; }
+.tool-pane { flex: 1; min-height: 0; padding: 10px; overflow: auto; }
+.tool-pane section > h2:first-child { font-size: 13.5px; }
+.tool-pane p { margin: 0 0 8px; color: var(--quiet); font-size: 12.5px; }
+.tool-pane label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.tool-pane input[type='range'] { width: 100%; padding: 0; accent-color: var(--accent); }
+.tool-pane input[type='text'], .tool-pane input:not([type]), .tool-pane input[type='number'] { width: 110px; }
+.preview { font-weight: 700; }
+.inspector .error, .tool-pane .error { color: light-dark(#b3212f, #ff9aa8); font-size: 12.5px; }
+.inspector .hint { color: var(--quiet); font-size: 12px; margin: 0; }
+.topbar select { width: 120px; }
+
+/* Editor / Learn */
+.workspace[hidden], .learn[hidden] { display: none; }
+.views button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.learn { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 0; min-width: 0; overflow: hidden; }
+.learn nav { overflow: auto; padding: 12px 10px; border-right: 1px solid var(--grid); background: var(--panel); }
+.learn nav h2 { margin: 12px 4px 6px; font-size: 12px; color: var(--quiet); }
+.learn nav h2:first-child { margin-top: 0; }
+.learn nav ol, .learn nav ul { list-style: none; margin: 0; padding: 0; }
+.learn nav button { width: 100%; height: auto; padding: 5px 8px; text-align: left; white-space: normal; border: 0; background: none; border-radius: 5px; }
+.learn nav button[aria-current='page'] { background: var(--ink); color: var(--paper); }
+.learn nav button:hover:not([aria-current]) { background: var(--grid); }
+.learn article { font: 1.1rem/1.6 var(--serif); overflow: auto; padding: 18px 28px 40px; }
+.learn article > * { max-width: 760px; }
+.learn article > .figure { max-width: 900px; }
+.learn article h2 { margin: 0 0 12px; font-size: 22px; letter-spacing: -0.01em; }
+.learn article h3 { margin: 22px 0 6px; font-size: 15px; }
+.learn article p, .learn article li { font-size: 15px; line-height: 1.55; }
+.learn article ul { padding-left: 22px; }
+.maths code { font: 13px ui-monospace, Consolas, monospace; }
+.maths svg { vertical-align: middle; max-width: 100%; }
+.math-block { margin: 10px 0; overflow-x: auto; }
+.math-block .maths { display: block; text-align: center; }
+.figure { position: relative; margin: 18px 0; padding: 12px 14px; border: 1px solid var(--grid); border-radius: 8px; background: var(--panel); }
+.figure-circuit { overflow-x: auto; padding-bottom: 4px; }
+.figure-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; }
+.figure-controls input[type='range'] { flex: 1 1 160px; min-width: 120px; accent-color: var(--accent); padding: 0; }
+.figure-where { color: var(--quiet); font-size: 12.5px; min-width: 110px; }
+.figure-state { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 8px 28px; align-items: start; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--grid); }
+.figure-sum { min-width: 0; }
+.figure-sum h4 { margin: 0 0 6px; font-size: 13px; color: var(--quiet); font-weight: 600; }
+.figure .dirac-math { overflow-x: auto; overflow-y: hidden; font-size: 1.35em; min-height: 2.4em; }
+.figure .dirac-math svg { max-width: none; }
+.figure-probs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.figure-probs li { display: grid; grid-template-columns: 5.2em minmax(40px, 1fr) 3.6em; align-items: center; gap: 10px; font: 12.5px ui-monospace, Consolas, monospace; }
+.figure-probs .bar { height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
+.figure-probs .bar i { display: block; height: 100%; background: var(--accent); }
+.figure-probs .percent { text-align: right; color: var(--quiet); }
+@media (max-width: 700px) { .figure-state { grid-template-columns: minmax(0, 1fr); } }
+.figure figcaption { margin-top: 8px; color: var(--quiet); font-size: 13px; }
+.mini { display: block; max-width: none; }
+.mini-label { fill: var(--quiet); font-size: 12px; }
+.mini-cwire { stroke: var(--read); stroke-width: 1.2; }
+.mini-arrow { fill: var(--read); }
+.mini-wire { stroke: var(--wire); stroke-width: 1.2; }
+.mini-link { stroke: var(--gate); stroke-width: 2; }
+.mini-dot { fill: var(--gate); }
+.mini-box { fill: var(--gate); }
+.mini-text { fill: var(--on-gate); font-size: 13px; font-weight: 700; }
+.mini-barrier { stroke: var(--quiet); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.mini-now { fill: color-mix(in srgb, var(--accent) 16%, transparent); stroke: var(--accent); stroke-width: 1; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--pink); }
+.learn article h2 { color: var(--accent); }
+.learn article p, .learn article li { text-align: justify; hyphens: auto; }
+
+/* Narrow windows (phones, small tablets): the five panels cannot sit side by side without overlapping, so they stack in one scrolling column. */
+@media (max-width: 860px) {
+  .topbar { overflow-x: auto; overflow-y: hidden; }
+  .topbar > * { flex: none; }
+  .topbar p { max-width: 200px; }
+  .app { grid-template-rows: 38px minmax(0, 1fr) auto; }
+  footer { flex-wrap: wrap; white-space: normal; padding: 3px 12px; line-height: 1.35; }
+
+  .workspace { display: flex; flex-direction: column; gap: 8px; overflow-x: hidden; overflow-y: auto; }
+  .workspace .split { display: none; }
+  .workspace .panel, .workspace .lower, .workspace .side { flex: none !important; width: auto !important; height: auto !important; }
+  .workspace .lower, .workspace .side { display: flex; gap: 8px; overflow: visible; }
+  .workspace .lower, .workspace .side { flex-direction: column; }
+  .workspace .python-panel { height: 380px !important; }
+  .workspace .gates-panel .panel-body { overflow: visible; }
+  .workspace .panel.float { position: static !important; resize: none; box-shadow: none; border-color: var(--grid); }
+  .workspace .panel > header { cursor: default; height: auto; min-height: 28px; flex-wrap: wrap; row-gap: 4px; padding-top: 3px; padding-bottom: 3px; }
+  .workspace .panel-actions { flex-wrap: wrap; }
+  .workspace .panel-actions .icon { display: none; }
+  .workspace .circuit-panel { height: 340px !important; }
+  .workspace .state-panel-box, .workspace .results-panel { height: 340px !important; }
+  .workspace .tools-panel { min-height: 140px; }
+  .workspace .chips { grid-template-columns: repeat(auto-fill, 44px); justify-content: start; }
+
+  .learn { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .learn nav { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--grid); }
+  .learn article { padding: 14px 14px 32px; }
+}
+
+/* The Python panel: the code scrolls, and the export button stays below it. */
+.python-panel .panel-body { padding: 0; display: flex; flex-direction: column; }
+.python-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 8px 10px; }
+.python-pane .code { flex: 1; min-height: 0; margin: 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--grid); border-radius: 6px; background: var(--paper); font: 11.5px/1.5 ui-monospace, Consolas, monospace; white-space: pre; tab-size: 4; }
+.python-pane .code:focus-visible { outline: 2px solid var(--accent); }
+.python-pane .export { flex: none; align-self: flex-start; }
+
+/* [x] and [+] beside a wire name: clearly visible when they work, greyed out when they do not. */
+.wire-name button { width: 20px; height: 20px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid currentColor; border-radius: 5px; font-size: 14px; line-height: 1; background: none; }
+.wire-name button[aria-label^='Remove'] { color: light-dark(#b3212f, #ff8fa0); }
+.wire-name button.add { color: light-dark(#1f7a3a, #50fa7b); margin-left: 2px; }
+.wire-name button:hover:not(:disabled) { background: color-mix(in srgb, currentColor 18%, transparent); }
+.wire-name button:disabled { opacity: 0.28; cursor: not-allowed; }
+
+/* Typeset inline maths: follows the text colour and size. */
+.tex-art { display: inline-flex; align-items: center; }
+.tex-art svg { height: 1.1em; width: auto; max-width: none; vertical-align: middle; overflow: visible; }
+.tex-art:empty { display: none; }
+.tex { display: inline-flex; align-items: center; }
+.chip .tex-art svg, .node .tex-art svg { height: 1.5em; }
+.wire-name .tex-art svg { height: 1.05em; }
+.wire-name .add-gap { flex: none; width: 20px; height: 20px; margin-left: 2px; }
+
+/* The tilt slider stays inside its figure (it used to stick out by a few pixels and its end was clipped). */
+.qsphere label { min-width: 0; }
+.qsphere input[type='range'] { flex: 1 1 0; width: auto; min-width: 0; margin: 0; padding: 0; box-sizing: border-box; }
+.qsphere figcaption { min-width: 0; padding-inline: 4px; }
+
+/* Standard circuit symbols in the small drawings. */
+.mini-target circle, .mini-target line { fill: none; stroke: var(--gate); stroke-width: 2; }
+.mini-cross line { stroke: var(--gate); stroke-width: 2.5; stroke-linecap: round; }
+.mini-meter path, .mini-meter line { fill: none; stroke: var(--on-gate); stroke-width: 1.8; stroke-linecap: round; }
+
+/* Browser-style tabs for the open circuits, between the Circuit title bar and the wires. */
+.tabstrip { display: flex; align-items: flex-end; gap: 2px; flex: none; padding: 4px 6px 0; border-bottom: 1px solid var(--grid); overflow-x: auto; user-select: none; }
+.tab { display: flex; align-items: center; gap: 2px; max-width: 200px; padding: 0 4px 0 10px; height: 26px; border: 1px solid var(--grid); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--paper); color: var(--quiet); flex: none; }
+.tab.on { background: var(--panel); color: var(--ink); position: relative; top: 1px; height: 27px; }
+.tab [role='tab'] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; font-size: 12.5px; }
+.tab .tab-name { width: 120px; height: 20px; padding: 0 4px; font-size: 12.5px; }
+.tab-close, .tab-new { border: 0; background: none; color: var(--quiet); padding: 0; width: 20px; height: 20px; border-radius: 4px; font-size: 14px; line-height: 1; }
+.tab-close:hover, .tab-new:hover:not(:disabled) { background: var(--grid); color: var(--ink); }
+.tab-new { align-self: center; margin-left: 2px; }
